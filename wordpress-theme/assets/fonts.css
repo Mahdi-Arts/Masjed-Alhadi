@@ -1,0 +1,114 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/vazirmatn-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --sans: "Vazirmatn", Tahoma, Arial, sans-serif;
+  --serif: "Vazirmatn", Tahoma, serif;
+}
+
+html,
+body {
+  font-family: var(--sans);
+  font-weight: var(--weight-regular);
+}
+
+.wp-site-blocks,
+.wp-block-post-content {
+  font-family: var(--sans);
+  font-weight: var(--weight-regular);
+}
+
+.wp-site-blocks :is(h1, h2, h3, h4, h5, h6, p, a, li, button, input, select, textarea, label, legend, figcaption, blockquote) {
+  font-family: var(--sans) !important;
+}
+
+h1,
+h1.wp-block-heading,
+.wp-block-post-title,
+.wp-block-query-title {
+  font-weight: var(--weight-extrabold) !important;
+}
+
+h2,
+.wp-block-heading:is(h2) {
+  font-weight: var(--weight-bold) !important;
+}
+
+h3,
+h4,
+.wp-block-heading:is(h3, h4) {
+  font-weight: var(--weight-semibold) !important;
+}
+
+h5,
+h6,
+.wp-block-heading:is(h5, h6) {
+  font-weight: var(--weight-medium) !important;
+}
+
+strong,
+b {
+  font-weight: var(--weight-bold) !important;
+}
+
+small,
+figcaption,
+.wp-block-post-date,
+.wp-block-post-author {
+  font-weight: var(--weight-medium) !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-weight: var(--weight-regular);
+}
+
+.site-nav a,
+.footer-nav a,
+.wp-block-navigation-item__content,
+.wp-block-navigation__container a {
+  font-weight: var(--weight-medium) !important;
+}
+
+.card-title {
+  font-weight: var(--weight-extrabold) !important;
+}
+
+.button,
+.intent-toggle,
+.amount-option {
+  font-weight: var(--weight-bold) !important;
+}
+
+button,
+.wp-element-button,
+.wp-block-button__link {
+  font-weight: var(--weight-bold) !important;
+}
+
+.mock-outcomes button {
+  font-weight: var(--weight-semibold);
+}
+
+label,
+legend {
+  font-weight: var(--weight-semibold) !important;
+}
