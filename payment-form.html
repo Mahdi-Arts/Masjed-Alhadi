@@ -1,138 +1,85 @@
-<!-- به نام خداوند بخشنده مهربان -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>درگاه ثبت خیر</title>
-  <link rel="stylesheet" href="payment-styles.css" />
-  <script type="text/javascript">
-    (function (c, l, a, r, i, t, y) {
-      var h = (l.location && l.location.hostname) || c.location.hostname;
-      var isLocal = (c.location.protocol !== 'https:') || /^(localhost|127\.0\.0\.1)$/i.test(h);
-      if (isLocal) { c[a] = c[a] || function () { }; return; }
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", "ta5vnt8v6q");
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d35">
+  <meta name="description" content="فرم آزمایشی نذورات مسجد الهادی؛ مبلغ مستقل هر نیت را وارد کنید و پیش از ادامه، جمع کل و مشخصات اختیاری را بررسی کنید.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <title>تعیین مبلغ نیت‌ها | مسجد الهادی</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="payment.css">
+  <link rel="stylesheet" href="fonts.css">
 </head>
-
 <body>
-  <!-- لینک پرش به محتوا برای دسترس‌پذیری -->
-  <a href="#payment-form" class="skip-link" aria-label="پرش به فرم پرداخت">پرش به فرم</a>
-
-  <div class="pay-shell">
-    <header class="pay-header">
-      <h1 id="page-title">ثبت نیت خیر</h1>
-    </header>
-
-    <section class="glass form-container">
-      <form id="payment-form" novalidate>
-        <div class="grid two">
-          <div class="input-group">
-            <label for="fullname">نام و نام خانوادگی</label>
-            <div class="field-wrapper">
-              <input id="fullname" name="fullname" type="text" placeholder="نام و نام خانوادگی" autocomplete="name"
-                required />
-            </div>
-            <small class="error"></small>
-          </div>
-
-          <div class="input-group">
-            <label for="mobile">شماره موبایل</label>
-            <div class="field-wrapper">
-              <input id="mobile" name="mobile" type="tel" placeholder="09xxxxxxxxx" inputmode="numeric"
-                autocomplete="tel" required />
-            </div>
-            <small class="error"></small>
-          </div>
-        </div>
-
-        <div class="grid two">
-          <div class="input-group">
-            <label for="province">استان</label>
-            <div class="field-wrapper">
-              <select id="province" name="province" required>
-                <option value="" selected>استان را انتخاب کنید</option>
-              </select>
-            </div>
-            <small class="error"></small>
-          </div>
-
-          <div class="input-group">
-            <label for="city">شهر</label>
-            <div class="field-wrapper">
-              <select id="city" name="city" required disabled>
-                <option value="" selected>ابتدا استان را انتخاب کنید</option>
-              </select>
-            </div>
-            <small class="error"></small>
-          </div>
-        </div>
-
-        <hr class="divider" />
-
-        <div class="intents-wrapper" id="intents-wrapper"></div>
-        <!-- پیام خطای نیت/مبلغ (فقط هنگام خطا نمایش داده می‌شود) -->
-        <p id="intent-error" class="intent-error" role="alert"></p>
-
-        <section class="notes-section">
-          <div class="input-group notes-block">
-            <label for="donation-notes"></label>
-            <div class="field-wrapper">
-              <textarea id="donation-notes" name="donation-notes" class="notes-textarea"
-                placeholder="افزودن توضیحات اختیاری باعث هدایت دقیق نیت خیر شما می‌شود؛" maxlength="313"
-                aria-label="توضیحات اختیاری"></textarea>
-              <span id="notes-inline-count" class="notes-counter pos-bl">۰/۳۱۳</span>
-            </div>
-          </div>
-        </section>
-
-        <div class="summary">
-          <div class="total-line">
-            <span>جمع مبلغ قابل پرداخت:</span>
-            <strong id="grand-total">۰ تومان</strong>
-          </div>
-
-          <!-- ظرف مطلق دسته‌گل با ارتفاع کنترل‌شده -->
-          <div id="bouquet" aria-label="دسته گل نرگس" role="img"></div>
-
-          <div class="pay-actions">
-            <button id="pay-btn" class="btn primary" type="submit">با نام خدا پرداخت میکنم</button>
-          </div>
-        </div>
-      </form>
-
-      <div class="trust-footer">
-        <div class="trust-logos">
-          <img src="images/logo/enamad.webp" alt="اینماد" />
-          <img src="images/logo/samandehi.webp" alt="ساماندهی" />
-          <img src="images/logo/shaparak.webp" alt="شاپرک" />
-        </div>
-        <div class="brand-title"><i class="brand-mask" aria-hidden="true"></i></div>
-      </div>
-
-      <div class="credit-inline" role="contentinfo" aria-live="polite">
-        <span class="line en" dir="ltr">Commissioned by the Basij of the Social Security Organization</span>
-        <span class="line fa" dir="rtl">به سفارش و همت هیأت اندیشه‌ورز بسیج سازمان تأمین اجتماعی</span>
-      </div>
+  <header class="topbar">
+    <a class="wordmark" href="cards-form.html"><span class="mini-mark" aria-hidden="true">هـ</span>مسجد الهادی</a>
+    <span class="secure-label">محیط آزمایشی پرداخت</span>
+  </header>
+  <main class="page-shell payment-shell" aria-labelledby="page-title">
+    <nav class="stepper" aria-label="مراحل پرداخت">
+      <a class="step done" href="cards-form.html">۱. انتخاب نیت</a>
+      <span class="step active" aria-current="step">۲. مبلغ و مشخصات</span>
+      <span class="step">۳. نتیجه آزمایشی</span>
+    </nav>
+    <section class="page-heading">
+      <p class="eyebrow">گام دوم</p>
+      <h1 id="page-title">مبلغ هر نیت را مشخص کنید</h1>
+      <p>مبلغ هر ردیف جدا ثبت می‌شود و جمع کل دوباره در سرور محاسبه خواهد شد.</p>
     </section>
-  </div>
+    <section class="payment-summary" aria-live="polite" aria-label="خلاصه پرداخت">
+      <div><span>تعداد نیت‌ها</span><strong id="intent-count">۰</strong></div>
+      <div><span>جمع کل</span><strong id="amount-summary">— تومان</strong></div>
+    </section>
+    <form id="payment-form" novalidate>
+      <section id="amount-rows" class="amount-rows" aria-label="مبلغ جداگانه هر نیت"></section>
+      <p id="intent-error" class="field-error" role="alert" hidden></p>
+      <p id="amount-error" class="field-error" role="alert" hidden></p>
+      <a class="edit-intents" href="cards-form.html">＋ افزودن یا ویرایش نیت‌ها</a>
 
-  <div class="modal" id="thank-modal" role="dialog" aria-modal="true" aria-labelledby="thank-title">
-    <div class="modal-content thank-decor">
-      <h3 id="thank-title">سپاس از نیت ارزشمند شما</h3>
-      <p id="thank-message">هدایت به درگاه بانکی</p>
-      <button class="btn primary" id="redirect-btn" type="button">انتقال به درگاه بانکی</button>
+      <fieldset class="location-fields">
+        <legend>استان و شهر <span>(اختیاری)</span></legend>
+        <div class="location-grid">
+          <label for="province">استان</label>
+          <label for="city">شهر</label>
+          <select id="province" name="province" autocomplete="address-level1">
+            <option value="">انتخاب استان</option>
+          </select>
+          <select id="city" name="city" autocomplete="address-level2" disabled>
+            <option value="">ابتدا استان را انتخاب کنید</option>
+          </select>
+        </div>
+        <p id="location-status" class="location-status" role="status">فهرست شهرها از داده محلی بارگذاری می‌شود.</p>
+        <p id="location-error" class="field-error" role="alert" hidden></p>
+      </fieldset>
+
+      <button id="submit-payment" class="button button-primary wide" type="submit">ادامه در محیط پرداخت آزمایشی</button>
+      <p class="privacy-note">در این نمونه اطلاعات کارت بانکی دریافت یا ذخیره نمی‌شود. این جریان، پرداخت بانکی واقعی نیست.</p>
+    </form>
+  </main>
+  <div id="status-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+    <div class="dialog-card">
+      <button class="dialog-close" type="button" data-close aria-label="بستن">×</button>
+      <div class="status-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow">فقط برای بررسی محلی</p>
+      <h2 id="dialog-title">پرداخت آزمایشی</h2>
+      <p id="dialog-message">هیچ پرداخت واقعی انجام نشده است.</p>
+      <section id="receipt-details" class="receipt-details" aria-label="رسید پرداخت آزمایشی" hidden>
+        <div><span>وضعیت</span><strong id="receipt-status">در انتظار</strong></div>
+        <div><span>جمع کل</span><strong id="receipt-total">—</strong></div>
+        <div class="receipt-items-block"><span>نیت‌ها و مبلغ هرکدام</span><ul id="receipt-items"></ul></div>
+        <div><span>کد پیگیری آزمایشی</span><code id="receipt-tracking">—</code></div>
+      </section>
+      <div id="mock-outcomes" class="mock-outcomes" hidden>
+        <button type="button" data-outcome="paid">شبیه‌سازی موفق</button>
+        <button type="button" data-outcome="failed">شبیه‌سازی ناموفق</button>
+        <button type="button" data-outcome="canceled">شبیه‌سازی لغو</button>
+        <button type="button" data-outcome="unknown">شبیه‌سازی وضعیت نامشخص</button>
+      </div>
+      <button class="button button-primary wide" type="button" data-close>بازگشت به فرم</button>
     </div>
   </div>
-
-  <script src="src/js/utils.js"></script>
-  <script src="src/js/data.js"></script>
-  <script src="payment-scripts.js"></script>
+  <script src="payment.js?v=20261201-inline-error-clear-receipt-and-persian-digits" defer></script>
 </body>
-
 </html>
-<!-- ساخته شده توسط مهدی باغبانپور بروجنی -->

@@ -1,0 +1,81 @@
+@font-face {
+	font-family: "Vazirmatn";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("fonts/vazirmatn-variable.woff2") format("woff2");
+}
+
+:root {
+	--mha-font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+	--wp--preset--font-family--body: var(--mha-font-family);
+	--wp--preset--font-family--heading: var(--mha-font-family);
+	--mha-weight-regular: 400;
+	--mha-weight-medium: 500;
+	--mha-weight-semibold: 600;
+	--mha-weight-bold: 700;
+	--mha-weight-extrabold: 800;
+}
+
+html,
+body {
+	font-family: var(--mha-font-family) !important;
+	font-weight: var(--mha-weight-regular) !important;
+}
+
+body :where(
+	h1, h2, h3, h4, h5, h6, p, a, li, dt, dd, blockquote, figcaption,
+label, legend, input, select, textarea, button, table, th, td,
+.wp-block-heading, .wp-block-site-title, .wp-block-site-tagline,
+.wp-block-navigation-item__content, .wp-block-button__link, .wp-element-button,
+.woocommerce, .woocommerce-page, .wc-block-components-button,
+.wc-block-components-product-name, .wc-block-components-totals-item__label
+) {
+	font-family: var(--mha-font-family) !important;
+}
+
+body :is(input, select, textarea, p, li, a, td, th) {
+	font-weight: var(--mha-weight-regular);
+}
+
+body :is(.wp-block-navigation-item__content, .wp-block-navigation__container a, small, figcaption, .wp-block-post-date, .wp-block-post-author) {
+	font-weight: var(--mha-weight-medium);
+}
+
+body :is(label, legend, .woocommerce label, .wc-block-components-text-input label) {
+	font-weight: var(--mha-weight-semibold);
+}
+
+body :is(button, .wp-block-button__link, .wp-element-button, .wc-block-components-button) {
+	font-weight: var(--mha-weight-bold);
+}
+
+body :is(h1, .wp-block-site-title) {
+	font-weight: var(--mha-weight-extrabold);
+}
+
+body h2 {
+	font-weight: var(--mha-weight-bold);
+}
+
+body :is(h3, h4) {
+	font-weight: var(--mha-weight-semibold);
+}
+
+body :is(h5, h6) {
+	font-weight: var(--mha-weight-medium);
+}
+
+body :is(strong, b, .has-extra-bold-font-weight) {
+	font-weight: var(--mha-weight-bold);
+}
+
+body .mad-group legend {
+	font-weight: var(--mha-weight-extrabold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
