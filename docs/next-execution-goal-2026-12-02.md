@@ -35,8 +35,17 @@
 
 1. staging روی hostname جدا با TLS و database/files جدا از Production فراهم کن. دسترسی عمومی به staging را محدود و ایمیل، پیامک، callback، webhook و هر سرویس مالی را به مقصد آزمایشی محدود کن.
 2. backup کامل فایل و database تهیه و در staging جدا restore واقعی کن. ورود مدیر، صفحات و رسانه‌ها، سفارش‌های خواندنی، تنظیمات، برگشت به نسخهٔ قبلی و عدم ارسال پیام واقعی را ثبت کن. تا موفقیت این مرحله، هسته، PHP، والد پوسته، افزونهٔ فروشگاهی یا تنظیمات پرداخت Production را به‌روزرسانی نکن.
-3. در staging سازگاری WordPress/WooCommerce/افزونه‌ها را بررسی کن. برای PHP، هدف اولیه `8.4` و در صورت ناسازگاری مستندشده `8.3` باشد؛ نسخهٔ پیشنهادی روز و پشتیبانی رسمی را در زمان اجرا از منبع رسمی بررسی کن. پس از هر تغییر، log خطا، checkout موجود و rollback را ارزیابی کن.
+3. در staging سازگاری WordPress/WooCommerce/افزونه‌ها را بررسی کن. بر اساس بازنگری رسمی ۳ دسامبر ۲۰۲۶، PHP `8.5` هدف پذیرش است؛ PHP `8.4` فقط fallback موقت در صورت ناسازگاری مستندشده باشد. شاخهٔ `8.6` هرچند منتشر شده، در ماتریس سازگاری WordPress `7.1` درج نشده است؛ آن را هدف نگیر مگر پشتیبانی رسمی WordPress/WooCommerce و همهٔ افزونه‌های فعال تأیید شود. پس از هر تغییر، log خطا، checkout موجود و rollback را ارزیابی کن.
 4. تغییرهای در دسترس بودن و امنیت پنل را مرور کن: حساب‌های مدیر و least privilege، 2FA در صورت پشتیبانی، auto-update policy، سلامت backup، timezone `Asia/Tehran`، دیدگاه/pingback طبق سیاست مسجد و سلامت افزونه‌ها. رمز افشاشدهٔ قبلی را فقط از پنل امن و پس از اثبات دسترسی بازگشت عوض کن؛ credential تازه را در گفتگو یا Git ثبت نکن.
+
+### بازنگری رسمی هدف PHP — ۳ دسامبر ۲۰۲۶
+
+- WordPress `7.1` در ماتریس رسمی سازگاری تا PHP `8.5` آمده است و نیازمندی رسمی WordPress حداقل PHP `8.3` را توصیه می‌کند.
+- راهنمای جاری WooCommerce `8.3+` را توصیه می‌کند؛ جدول پوشش آزمون توسعه‌دهندگان WooCommerce شاخهٔ `8.5` را latest supported در آزمون‌های PHP معرفی می‌کند. صفحهٔ server recommendations فعلی هنوز `8.4` را به‌عنوان بالاترین نسخهٔ آزموده‌شده ذکر می‌کند؛ به همین علت `8.5` ابتدا باید با WooCommerce `11.3.1` و افزونه‌های واقعی سایت روی staging پذیرفته شود.
+- PHP `8.5` تا پایان ۲۰۲۷ در پشتیبانی فعال upstream است. PHP `8.4` در پایان دسامبر ۲۰۲۶ از پشتیبانی فعال خارج و تا پایان ۲۰۲۸ در پشتیبانی امنیتی می‌ماند؛ fallback آن را فقط موقت و همراه با مهلت حرکت به `8.5` ثبت کنید.
+- PHP `8.6` در نوامبر ۲۰۲۶ منتشر شده، اما هنوز در ماتریس رسمی WordPress `7.1` درج نیست؛ صرف تازه‌تر بودن، دلیل انتخاب آن نیست.
+
+منابع رسمی برای بازبینی هنگام اجرای staging: [جدول پشتیبانی PHP](https://www.php.net/supported-versions.php)، [سازگاری WordPress 7.1](https://make.wordpress.org/hosting/handbook/compatibility/version/7-1/)، [نیازمندی WordPress](https://wordpress.org/about/requirements/)، [راهنمای PHP در WooCommerce](https://woocommerce.com/document/update-php-wordpress/) و [پوشش آزمون PHP در WooCommerce](https://developer.woocommerce.com/docs/contribution/testing/php-version-coverage/).
 
 ## فاز دو: ظاهر، محتوا و ویرایش‌پذیری
 
