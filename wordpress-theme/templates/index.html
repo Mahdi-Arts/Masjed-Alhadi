@@ -1,0 +1,13 @@
+<!-- wp:template-part {"slug":"header","theme":"masjed-alhadi-preview","area":"header"} /-->
+<!-- wp:group {"tagName":"main","anchor":"main","className":"content-shell listing-shell"} -->
+<main id="main" class="wp-block-group content-shell listing-shell">
+<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">خبرها و نوشته‌ها</h1><!-- /wp:heading -->
+<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
+<div class="wp-block-query"><!-- wp:post-template -->
+<!-- wp:group {"className":"listing-card"} --><div class="wp-block-group listing-card"><!-- wp:post-title {"isLink":true,"level":2} /--><!-- wp:post-date /--><!-- wp:post-excerpt {"moreText":"ادامهٔ نوشته"} /--></div><!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} --><div class="wp-block-query-pagination"><!-- wp:query-pagination-previous {"label":"نوشته‌های تازه‌تر"} /--><!-- wp:query-pagination-numbers /--><!-- wp:query-pagination-next {"label":"نوشته‌های قدیمی‌تر"} /--></div><!-- /wp:query-pagination -->
+<!-- wp:query-no-results --><!-- wp:paragraph --><p>هنوز نوشته‌ای منتشر نشده است.</p><!-- /wp:paragraph --><!-- /wp:query-no-results -->
+</div><!-- /wp:query -->
+</main><!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","theme":"masjed-alhadi-preview","area":"footer"} /-->

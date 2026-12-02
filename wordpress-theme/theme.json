@@ -1,0 +1,123 @@
+{
+  "version": 3,
+  "settings": {
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Vazirmatn\", Tahoma, Arial, sans-serif",
+          "slug": "body",
+          "name": "Vazirmatn"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "name": "کوچک",
+          "size": "0.875rem"
+        },
+        {
+          "slug": "medium",
+          "name": "معمولی",
+          "size": "1rem"
+        },
+        {
+          "slug": "large",
+          "name": "بزرگ",
+          "size": "1.25rem"
+        },
+        {
+          "slug": "x-large",
+          "name": "خیلی بزرگ",
+          "size": "2rem"
+        }
+      ]
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "forest",
+          "name": "سبز مسجد",
+          "color": "#123d35"
+        },
+        {
+          "slug": "gold",
+          "name": "طلایی",
+          "color": "#d8b96d"
+        },
+        {
+          "slug": "cream",
+          "name": "کرم",
+          "color": "#f6f1e7"
+        },
+        {
+          "slug": "ink",
+          "name": "متن تیره",
+          "color": "#193831"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "\"Vazirmatn\", Tahoma, Arial, sans-serif",
+      "fontSize": "1rem",
+      "fontWeight": "400",
+      "lineHeight": "1.8"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "\"Vazirmatn\", Tahoma, Arial, sans-serif",
+          "fontWeight": "700"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontWeight": "800"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontWeight": "700"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontWeight": "600"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontWeight": "600"
+        }
+      },
+      "h5": {
+        "typography": {
+          "fontWeight": "500"
+        }
+      },
+      "h6": {
+        "typography": {
+          "fontWeight": "500"
+        }
+      },
+      "button": {
+        "typography": {
+          "fontWeight": "700"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "سربرگ",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "پابرگ",
+      "area": "footer"
+    }
+  ]
+}
