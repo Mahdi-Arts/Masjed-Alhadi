@@ -1,0 +1,3 @@
+27c6fbd6c94631a2025b47cb03747cf858825d67fe20a4752e21d08487362c46  masjed-alhadi-donations-0.1.8.zip
+269cdd9f5a960a94bd50ac941685d1e78b6457bac55cee61af22aa8f5570bb1c  masjed-alhadi-preview-theme-0.1.9.zip
+2a5a4fb3d5bfd55feabf2c1632ebcc4e0c9b0aeb38735195bdcc8bb255192050  masjed-alhadi-site-typography-1.0.2.zip
