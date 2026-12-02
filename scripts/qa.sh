@@ -11,7 +11,7 @@ python3 -m py_compile api_server.py
 python3 -c 'from pathlib import Path; d=Path("__pycache__"); [p.unlink() for p in d.glob("api_server*.pyc")]; d.rmdir() if d.exists() and not any(d.iterdir()) else None'
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
-if rg -n -i 'بسیج|تأمین اجتماعی|Basij|Social Security|قلک بیمه|background\.webp|basij-logo|clarity' . -g '!*.pyc' -g '!scripts/qa.sh'; then
+if rg -n -i 'بسیج|تأمین اجتماعی|Basij|Social Security|قلک بیمه|background\.webp|basij-logo|clarity' . -g '!*.pyc' -g '!scripts/qa.sh' -g '!docs/**'; then
   echo 'legacy identity scan: FAIL' >&2
   exit 1
 fi

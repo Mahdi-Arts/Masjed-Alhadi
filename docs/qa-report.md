@@ -333,3 +333,9 @@ WordPress Playground محلی در `http://127.0.0.1:8899/` بازبینی شد.
 `bash scripts/qa.sh` در پایان بازآرایی قالب اجرا شد: هفت آزمون Python، بررسی‌های JavaScript/legacy/secrets، حضور template partها و توازن serialization بلوک‌ها `PASS` دادند. رابط Site Editor محلی در Chromium صفحهٔ سفید/خالی نشان داد؛ بنابراین تعامل canvas ویرایشگر `NOT_VERIFIED` است و فقط ساختار فایل و رندر frontend محلی تأیید شده. در زمان این ثبت تاریخی، پرداخت واقعی، پذیرش sandbox، backup/restore میزبان و انتشار همچنان `OWNER_ACTION_REQUIRED` بودند. نصب WPVibe روی Production در اقدام بعدی و با اجازهٔ مالک انجام شد؛ جزئیات جاری در بخش «وضعیت WPVibe پس از نصب» ابتدای همین گزارش آمده است.
 
 یادداشت تاریخی: بازخوانی پیش از نصب `site_info` مقدار `wpvibe_connect_plugin=false` داشت و تلاش draft با HTTP `404` متوقف شد. پس از نصب مجاز WPVibe `1.24.3`، `site_info`, WP-CLI read و `list_files` موفق شدند. وضعیت کنونی تنظیمات در [ممیزی تنظیمات زنده](live-settings-review.md) ثبت شده است.
+
+## هم‌ترازسازی مستقل کارت‌های نذورات در موبایل — افزونهٔ 0.1.13، ۳ دسامبر ۲۰۲۶
+
+بازبینی تصویر موبایل `105-local-donations-preview-mobile-2026-12-02.png` نشان داد Grid کارت‌ها را به‌طور پیش‌فرض تا ارتفاع بلندترین کارت هر ردیف می‌کشد. با `align-items: start` کارت‌ها در همهٔ عرض‌ها متناسب با محتوای خود می‌مانند. برای کاهش شکست کاذب، اسکن هویت قدیمی در `scripts/qa.sh` از اسناد تاریخی مستثنا شد؛ متن اسناد بخشی از کد اجرایی نیست.
+
+یک harness ایستای مرورگر با CSS و تصاویر واقعی افزونه در Chromium، viewport `390×1500`، رندر و بصری بررسی شد؛ تصویر `docs/qa/screenshots/112-local-donation-card-grid-mobile-aligned-2026-12-03.png` نتیجه را نشان می‌دهد. این screenshot از harness است، نه صفحهٔ تازهٔ WordPress یا Production. `bash scripts/qa.sh` هفت آزمون Python و gateهای ایستا را گذراند؛ `git diff --check` نیز پاک بود. افزونه برای cache-busting از `0.1.12` به `0.1.13` می‌رسد. بستهٔ نسخه‌دار پس از commit ساخته و بررسی می‌شود؛ انتشار این اصلاح روی سایت زنده انجام نشده است.

@@ -44,7 +44,7 @@
 .mad-eyebrow { margin: 0 0 8px; color: #80652b; font-size: .85rem; font-weight: var(--mad-weight-semibold); }
 .mad-heading h2 { margin: 0 0 10px; color: var(--mad-green); font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: var(--mad-weight-extrabold); }
 .mad-heading p:last-child { margin: 0; color: var(--mad-muted); }
-.mad-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.mad-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 18px; }
 .mad-group {
 	position: relative;
 	min-width: 0;
