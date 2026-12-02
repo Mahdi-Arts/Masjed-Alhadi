@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Masjed Alhadi Donations (Preview)
  * Description: Public read-only donation preview; pending WooCommerce orders are available only in explicitly enabled non-production environments.
- * Version: 0.1.8
+ * Version: 0.1.11
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Text Domain: masjed-alhadi-donations
@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 final class Masjed_Alhadi_Donations {
-	const VERSION = '0.1.8';
+	const VERSION = '0.1.11';
 	const SHORTCODE = 'masjed_alhadi_donations';
 	const AJAX_CREATE = 'masjed_alhadi_create_order';
 	const AJAX_SIMULATE = 'masjed_alhadi_simulate_result';
