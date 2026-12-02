@@ -21,6 +21,9 @@ donations_version="$(sed -n 's/^ \* Version: *//p' "$donations_dir/masjed-alhadi
 typography_version="$(sed -n 's/^ \* Version: *//p' "$typography_dir/masjed-alhadi-site-typography.php" | head -n1)"
 test -n "$theme_version" && test -n "$donations_version" && test -n "$typography_version"
 
+git_sha="$(git -C "$root_dir" rev-parse HEAD)"
+git_dirty="$(test -z "$(git -C "$root_dir" status --porcelain --untracked-files=no -- . ':!dist')" && echo false || echo true)"
+
 rm -f \
   "$dist_dir/masjed-alhadi-preview-theme-$theme_version.zip" \
   "$dist_dir/masjed-alhadi-donations-$donations_version.zip" \
@@ -31,8 +34,6 @@ make_zip "$theme_dir" masjed-alhadi-preview-theme masjed-alhadi-preview "$theme_
 make_zip "$donations_dir" masjed-alhadi-donations masjed-alhadi-donations "$donations_version"
 make_zip "$typography_dir" masjed-alhadi-site-typography masjed-alhadi-site-typography "$typography_version"
 
-git_sha="$(git -C "$root_dir" rev-parse HEAD)"
-git_dirty="$(test -z "$(git -C "$root_dir" status --porcelain)" && echo false || echo true)"
 python3 - "$dist_dir" "$git_sha" "$git_dirty" "$theme_version" "$donations_version" "$typography_version" <<'PY'
 import hashlib, json, pathlib, sys, time
 out=pathlib.Path(sys.argv[1])
