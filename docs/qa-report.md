@@ -2,7 +2,32 @@
 
 ## وضعیت جاری و بازاجرای QA — ۲ دسامبر ۲۰۲۶
 
-آخرین اجرای `bash scripts/qa.sh`، ۷ آزمون API محلی و gateهای ایستا را `PASS` کرد. گردش مرورگر HTTP نیز کارت‌ها، انتخاب چند نیت، فرم مبلغ، ۳۱ استان/۱٬۴۸۱ شهر، اعتبارسنجی، رسید Mock و متن صریحِ غیر بانکی را بررسی کرد. اسکرین‌شات‌های تازه `99` تا `101` هستند. Site Editor و runtime افزونه داخل WordPress هنوز `NOT_VERIFIED`، و نصب زنده `BLOCKED` است. برای جزئیات snapshot و دامنهٔ بررسی زنده، [گزارش اجرای جاری](execution-status.md) مرجع اصلی است. هیچ انتشار یا تراکنش بانکی انجام نشده است.
+آخرین اجرای `bash scripts/qa.sh`، ۷ آزمون API محلی و gateهای ایستا را `PASS` کرد. هر ۶ template اختصاصی در Site Editor محلی بدون خطای اعتبارسنجی باز شدند. صفحه‌های معرفی و گزارشات در `390×844`، `768×1024` و `1440×1000` از نظر رندر، تصاویر، فونت و overflow بررسی شدند. صفحهٔ پیش‌نمایش افزونهٔ نذورات نیز با WooCommerce فعال رندر شد: ۱۹ نیت، ۳ گزینهٔ نیازمند تأیید، ۳۱ استان و مبلغ‌نداشتن کارت‌ها. تصاویر تازه `102` تا `111` هستند. هیچ سفارش جدید یا پرداخت بانکی ایجاد نشد. در سایت زنده فقط افزونهٔ رسمی WPVibe نسخهٔ `1.24.3` نصب/فعال شد؛ تنظیم دیگری تغییر نکرد.
+
+## بازاجرای محلی قالب و افزونه — ۲ دسامبر ۲۰۲۶
+
+| بررسی تازه | وضعیت | شاهد/محدودیت |
+|---|---|---|
+| شش template اختصاصی در Site Editor محلی | VERIFIED | `source=theme`, `has_theme_file=true`; هر شش iframe با CSS/Vazirmatn حاضر شدند؛ صفر رخداد Block validation و صفر بلوک نامعتبر. تعامل/ذخیرهٔ ویرایشگر آزموده نشد. |
+| خانهٔ WordPress در دسکتاپ `1440×1000` و موبایل `390×844` | VERIFIED | تصاویر [دسکتاپ](qa/screenshots/102-wordpress-home-final-desktop-2026-12-02.png) و [موبایل](qa/screenshots/103-wordpress-home-final-mobile-2026-12-02.png)؛ چیدمان و تصاویر بازبینی شد، overflow افقی نبود. نوار مدیریت محلی دیده می‌شود. |
+| افزونهٔ نذورات با WooCommerce فعال | VERIFIED | صفحهٔ shortcode در Playground محلی رندر شد؛ تصویرهای [دسکتاپ](qa/screenshots/104-local-donations-preview-desktop-2026-12-02.png) و [موبایل](qa/screenshots/105-local-donations-preview-mobile-2026-12-02.png). |
+| صفحهٔ معرفی و گزارشات در WordPress محلی | VERIFIED | مسیر فارسی واقعیِ fixture در `390×844`, `768×1024`, `1440×1000`; فونت، header/footer و همهٔ تصاویر محتوایی حاضر؛ overflow افقی صفر. تصاویر [معرفی دسکتاپ](qa/screenshots/106-about-template-desktop-2026-12-02.png)، [معرفی تبلت](qa/screenshots/110-about-template-tablet-2026-12-02.png)، [معرفی موبایل](qa/screenshots/107-about-template-mobile-2026-12-02.png)، [گزارشات دسکتاپ](qa/screenshots/108-reports-template-desktop-2026-12-02.png)، [گزارشات تبلت](qa/screenshots/111-reports-template-tablet-2026-12-02.png)، [گزارشات موبایل](qa/screenshots/109-reports-template-mobile-2026-12-02.png). صفحات آزمایشی IDهای `6` تا `11` پاک شدند؛ فهرست نهایی فقط `Sample Page` با ID `2` داشت. |
+| تطبیق فهرست نیت‌ها با فهرست تأییدشدهٔ مالک | VERIFIED | ۱۹ گزینه در ۷ دسته؛ ۳ مورد نیازمند تأیید مسجد غیرفعال‌اند. هیچ مبلغی در مرحلهٔ انتخاب نیست؛ ۳۱ استان در فهرست محلی‌اند. |
+| مرحلهٔ پرداخت، ثبت سفارش یا FanAva | NOT_VERIFIED | در این بازاجرای WP از دکمهٔ ثبت سفارش استفاده نشد؛ مدرک فعلی تراکنش یا اتصال بانکی نیست. |
+| نمایش صفحهٔ انتخاب در موبایل | VERIFIED | `scrollWidth=390`, `clientWidth=390`; بدون overflow افقی. |
+| نصب و مسیر خواندنی WPVibe | VERIFIED برای نصب/read؛ NOT_VERIFIED برای write | مرورگر نسخهٔ رسمی `Vibe AI` ناشر SeedProd `1.24.3` را نصب/فعال کرد؛ `site_info`, `wp option get` و `list_files` موفق‌اند. `get_preview_url` گفت draft themeای وجود ندارد. scope نوشتن/انتشار/آپلود آزموده نشده است. |
+
+در جریان اصلاح، اعتبارسنجی WordPress روی داده‌های قالب قدیمیِ ذخیره‌شده خطای تصویر نشان داد. سپس در نصب Playground تمیز، فایل‌های نهایی بار شدند و هر شش template اختصاصی در Site Editor بدون خطای Block validation باز شدند. صفحات معرفی و گزارشات نیز در سه عرض واقعی مرورگر بررسی شدند. صفحات fixture محلی پس از آزمون پاک شدند و REST نهایی فقط `Sample Page` با ID `2` را نشان داد. اصلاح‌های قالب در source و بستهٔ ZIP `0.1.9` اعمال شده‌اند؛ checksum تازه در `dist/SHA256SUMS.txt` آمده است.
+
+## وضعیت WPVibe پس از نصب و گام‌های بعد — ۲ دسامبر ۲۰۲۶
+
+در بازخوانی `site_info` در `2026-12-02T10:28:45Z`، WPVibe نسخهٔ `1.24.3` و اتصال مستقیم احرازشده را گزارش کرد؛ scope ثبت‌شده `Authenticated read only` است و انتشار/آپلود آزموده نشده. مرورگر نشست ادمین را تأیید و نسخهٔ رسمی WordPress.org با slug `vibe-ai` و ناشر SeedProd را نصب/فعال کرد. پس از آن `list_files` و فرمان read-only `wp option get` پاسخ موفق دادند. `get_preview_url` با پیام نبود draft theme متوقف شد که برای سایت بدون draft، رفتار مورد انتظار است. هیچ تنظیم AI در پنل افزونه تأیید نشد.
+
+گام بعد برای تغییرات محتوایی/قالب، جداگانه تأیید write scope، staging و backup/restore است. در این اجرا فقط افزونه نصب/فعال شد و تنظیم سایت، تم، checkout یا FanAva دست‌نخورده ماند. منوی `WPVibe` و `Approval Log` در پنل دیده شدند. صفحهٔ افزونه و افشای جریان دادهٔ سرویس ثالث: [Vibe AI در WordPress.org](https://wordpress.org/plugins/vibe-ai/).
+
+## بازخوانی خواندنی تنظیمات سایت
+
+مقادیر عمومی WordPress و WooCommerce، وضعیت HPOS، صفحات فروشگاه و فهرست gatewayها پس از نصب از REST/WP-CLI خوانده شدند. هیچ مقدار محرمانهٔ درگاه خوانده نشد و هیچ تنظیمی تغییر نکرد. یافته‌ها و ترتیب پیشنهادی در [ممیزی تنظیمات زنده](live-settings-review.md) آمده است.
 
 تاریخ وضعیت تاریخی: ۱۴۰۵/۰۹/۱۰ (۱ دسامبر ۲۰۲۶)
 
@@ -305,6 +330,6 @@ WordPress Playground محلی در `http://127.0.0.1:8899/` بازبینی شد.
 
 رندر محلی در WordPress Playground `7.1.5`/PHP `8.3` و viewportهای دسکتاپ `1440×1000`، تبلت `768×1024` و موبایل `390×844` برای چهار مسیر گرفته و بصری کنترل شد. تصاویر `87–98` در `qa/screenshots/` قرار دارند. تصاویر شامل نوار مدیریت محلی‌اند. بعد از کنترل، فاصلهٔ بالای قالب و رفتار گالری اصلاح شد؛ گالری و تصاویر WebP محلی در رندر نهایی دیده شدند.
 
-`bash scripts/qa.sh` در پایان اجرا شد: هفت آزمون Python، بررسی‌های JavaScript/legacy/secrets، حضور template partها و توازن serialization بلوک‌ها `PASS` دادند. رابط Site Editor محلی در Chromium صفحهٔ سفید/خالی نشان داد؛ بنابراین بازشدن و تعامل canvas ویرایشگر `NOT_VERIFIED` است و فقط ساختار فایل و رندر frontend محلی تأیید شده. هیچ تغییری روی سایت زنده، پایگاه‌داده یا برگه‌های آن اعمال نشد. پرداخت واقعی، اتصال FanAva، پذیرش sandbox، backup/restore میزبان و انتشار همچنان `OWNER_ACTION_REQUIRED` هستند.
+`bash scripts/qa.sh` در پایان بازآرایی قالب اجرا شد: هفت آزمون Python، بررسی‌های JavaScript/legacy/secrets، حضور template partها و توازن serialization بلوک‌ها `PASS` دادند. رابط Site Editor محلی در Chromium صفحهٔ سفید/خالی نشان داد؛ بنابراین تعامل canvas ویرایشگر `NOT_VERIFIED` است و فقط ساختار فایل و رندر frontend محلی تأیید شده. در زمان این ثبت تاریخی، پرداخت واقعی، پذیرش sandbox، backup/restore میزبان و انتشار همچنان `OWNER_ACTION_REQUIRED` بودند. نصب WPVibe روی Production در اقدام بعدی و با اجازهٔ مالک انجام شد؛ جزئیات جاری در بخش «وضعیت WPVibe پس از نصب» ابتدای همین گزارش آمده است.
 
-همچنین `site_info` در WPVibe وضعیت `wpvibe_connect_plugin=false` را برگرداند و دامنهٔ اتصال را فقط read-only اعلام کرد. تلاش مجاز برای ایجاد draft theme با خطای HTTP `404` از `/wp-json/wpvibe/v1/` متوقف شد؛ هیچ draft یا تغییری روی سایت زنده ساخته نشد. برای ادامهٔ امن انتشار، مدیر سایت باید WPVibe را در سایت فعال/در دسترس کند یا مسیر REST آن را از محدودیت امنیتی خارج کند، بعد preview draft را بازبینی کند و پشتیبان تازهٔ پایگاه‌داده و فایل‌های سایت را تهیه و تأیید کند.
+یادداشت تاریخی: بازخوانی پیش از نصب `site_info` مقدار `wpvibe_connect_plugin=false` داشت و تلاش draft با HTTP `404` متوقف شد. پس از نصب مجاز WPVibe `1.24.3`، `site_info`, WP-CLI read و `list_files` موفق شدند. وضعیت کنونی تنظیمات در [ممیزی تنظیمات زنده](live-settings-review.md) ثبت شده است.

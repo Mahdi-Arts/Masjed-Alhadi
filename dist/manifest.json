@@ -1,7 +1,7 @@
 {
-  "source_commit": "33a91d14200e26ee75d0a62a84461ed9eb91d263",
-  "source_worktree_dirty": false,
-  "generated_utc": "2026-12-02T09:05:01Z",
+  "source_commit": "74831fe2dc1097ca50f654de94a3305ef25dffd0",
+  "source_worktree_dirty": true,
+  "generated_utc": "2026-12-02T09:43:32Z",
   "packages": [
     {
       "file": "masjed-alhadi-donations-0.1.7.zip",
@@ -9,7 +9,7 @@
     },
     {
       "file": "masjed-alhadi-preview-theme-0.1.9.zip",
-      "sha256": "75e2cc2d481e086ff55e790ad3efb3b7972660d719431e93aaacaf091f4fcfc9"
+      "sha256": "2b9c9c9551b4aa12a37dfd94b0934573e607257942201697c7f63adb8eb2c230"
     },
     {
       "file": "masjed-alhadi-site-typography-1.0.2.zip",

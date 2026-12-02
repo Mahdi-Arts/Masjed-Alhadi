@@ -53,9 +53,11 @@ from pathlib import Path
 root=Path('wordpress-theme/masjed-alhadi-preview')
 config=json.loads((root/'theme.json').read_text())
 assert {p['name'] for p in config.get('templateParts',[])} >= {'header','footer'}
-for path in [* (root/'templates').glob('*.html'), *(root/'parts').glob('*.html')]:
+paths=[*(root/'templates').glob('*.html'), *(root/'parts').glob('*.html')]
+for path in paths:
+    text=path.read_text()
     stack=[]
-    for match in re.finditer(r'<!--\s*(/?)wp:([\w/-]+)(?:\s+(\{.*?\}))?\s*(/?)-->',path.read_text()):
+    for match in re.finditer(r'<!--\s*(/?)wp:([\w/-]+)(?:\s+(\{.*?\}))?\s*(/?)-->',text):
         closing,name,attrs,selfclose=match.groups()
         if attrs:
             json.loads(attrs)
@@ -64,6 +66,15 @@ for path in [* (root/'templates').glob('*.html'), *(root/'parts').glob('*.html')
         elif not selfclose:
             stack.append(name)
     assert not stack, f'unclosed blocks in {path}: {stack}'
+    assert not re.search(r'<p>\s*<p(?:\s|>)',text), f'nested paragraph markup in {path}'
+    assert not re.search(r'width:\d+;height:\d+',text), f'unitless image dimensions in {path}'
+    for block in re.finditer(r'<!--\s*wp:list(?:\s+\{.*?\})?\s*-->(.*?)<!--\s*/wp:list\s*-->',text,re.S):
+        markup=block.group(1)
+        items=len(re.findall(r'<li(?:\s|>)',markup))
+        children=len(re.findall(r'<!--\s*wp:list-item\s*-->',markup))
+        assert items==children, f'list child block mismatch in {path}: {items} li versus {children} list-item blocks'
+theme_functions=(root/'functions.php').read_text()
+assert "add_action( 'enqueue_block_assets', 'mha_preview_enqueue_styles'" in theme_functions, 'block content styles are not enqueued in editor and front end'
 PY_BLOCKS
 
 echo 'QA static gates: PASS'

@@ -194,6 +194,12 @@ Firecrawl با `maxAge=0` صفحهٔ خانه، معرفی، گزارش تصوی
 ## اصلاح هدر در Playground preview `0.1.8` — ۲ دسامبر ۲۰۲۶
 
 بررسی DOM نشان داد `.skip-link` عنصر اول `.wp-site-blocks` است و به هدر بعدی فاصلهٔ پیش‌فرض block gap (`19.2px`) اعمال می‌شد. در preview `0.1.8` حاشیهٔ ابتدای هدر صفر شد. رندر خانه، معرفی، گالری و نذورات در سه viewport، screenshotهای `75–86` را ساخت؛ همهٔ routeها HTTP `200`، فونت `Vazirmatn` بارگذاری‌شده، هدر در top صفر و بدون سرریز افقی بودند. این تغییر در Playground محلی است و فایل‌های سایت زنده دست‌نخورده‌اند.
+
+## نصب WPVibe و ممیزی read-only تنظیمات — ۲ دسامبر ۲۰۲۶
+
+با اجازهٔ مالک، از مرورگر پنل ادمین احراز شد و افزونهٔ رسمی `Vibe AI` با slug `vibe-ai` و ناشر SeedProd، نسخهٔ `1.24.3`، نصب و فعال شد. منوی `WPVibe` و `Approval Log` دیده شدند. جریان اتصال AI در wp-admin اجرا نشد و هیچ صفحه، قالب، تنظیم پرداخت یا سفارشی تغییر نکرد. پس از نصب، `site_info` نسخهٔ افزونه و اتصال read-only را گزارش کرد؛ `wp option get` و `list_files` پاسخ موفق دادند. `get_preview_url` گفت draft themeای موجود نیست. نوشتن، انتشار و آپلود آزموده نشده‌اند.
+
+تنظیمات WordPress و WooCommerce در [ممیزی تنظیمات زنده](live-settings-review.md) ثبت شده‌اند. از جمله، `show_on_front=posts`، منطقهٔ زمانی خالی با `gmt_offset=3.5`، دیدگاه/ping پیش‌فرض باز، ارز `IRT` با صفر اعشار، کشور `IR:KHZ` و HPOS option برابر `yes` مشاهده شد. در REST درگاه‌ها فقط BACS فعال بود؛ افزونهٔ FanAva در فهرست gatewayهای WooCommerce ظاهر نشد. هیچ secret تنظیمات درگاه خوانده نشد. بنابراین آماده‌بودن پرداخت آنلاین FanAva احراز نشده است.
 ## بازخوانی تأییدی WPVibe — ۲ دسامبر ۲۰۲۶، 06:52 UTC
 
 ابزار `site_info` دوباره سایت «محبان هادی» در `https://m-hadi.ir`، پوستهٔ فعال `Gutentools Kids 1.1` و ۸ افزونهٔ فعال گزارش کرد: دو AI provider نسخهٔ `1.3.0`، ویرایشگر فرم پرداخت `2.1.9`، FanAva Donation Gateway `1.0.0`، WooCommerce `11.0.0`، WooCommerce Farsi `10.0.4`، Direct Checkout `3.6.8` و پرداخت دلخواه `3.0.0`. نسخهٔ جاری WordPress در این پاسخ برنگشت. اتصال با scope «Authenticated read only» گزارش شد، `wpvibe_connect_plugin=false` بود و publishing/uploads آزموده نشدند. هیچ تنظیم، صفحه، افزونه یا تراکنشی تغییر نکرد.
