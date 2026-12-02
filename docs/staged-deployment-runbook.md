@@ -4,7 +4,7 @@
 
 **شاخهٔ سورس:** `codex/masjed-alhadi-next-release`
 
-**کد سورس بسته‌ها:** `33a91d14200e26ee75d0a62a84461ed9eb91d263`
+**commit منشأ بسته‌های جاری:** `27b23afff699045b6223f66ce7a544b93ae0a0dd` (ثبت‌شده در manifest شاخهٔ آرتیفکت `codex/artifacts-0.1.12`)
 
 ## مرزهای اجرای فعلی
 
@@ -20,15 +20,15 @@
 
 | بسته | نسخه | SHA-256 |
 |---|---:|---|
-| پوستهٔ پیش‌نمایش | `0.1.9` | `269cdd9f5a960a94bd50ac941685d1e78b6457bac55cee61af22aa8f5570bb1c` |
+| پوستهٔ پیش‌نمایشِ کاندید staging | `0.1.10` | `67ec7c62a57c49d9a9879b4b5e98d435a28b726762d441853462df1b305401c0` |
 | افزونهٔ نذورات پیش‌نمایش زنده | `0.1.12` | `80c0a982e4ea61458b61833605995bd53fcd7c773e07bd7b653b2bba11095bef` |
 | افزونهٔ تایپوگرافی | `1.0.2` | `2a5a4fb3d5bfd55feabf2c1632ebcc4e0c9b0aeb38735195bdcc8bb255192050` |
 
-آرشیوها در `dist/` هستند. پیش از بارگذاری، در checkout همین commit اجرا شود:
+نسخهٔ انتخابی هر بسته را از `dist/` شاخهٔ آرتیفکت `codex/artifacts-0.1.12` بردارید؛ manifest همان شاخه نسخه‌ها و هش‌ها را به‌صورت یک‌جا ثبت می‌کند. برای بازتولید هش همهٔ فایل‌ها:
 
 ```bash
-cd /home/mahdiarts/Studio/Github/Masjed-Alhadi-codex-next
-(cd dist && sha256sum -c SHA256SUMS.txt)
+cd /home/mahdiarts/Studio/Github/Masjed-Alhadi-artifacts-update/dist
+sha256sum -c SHA256SUMS.txt
 ```
 
 ## Gate صفر: staging قابل‌بازگشت
@@ -52,7 +52,7 @@ cd /home/mahdiarts/Studio/Github/Masjed-Alhadi-codex-next
 ### ۲. پوستهٔ پیش‌نمایش
 
 - ابتدا وجود پوستهٔ والد `Gutentools` را تأیید کنید؛ پوستهٔ فرزند روی `gutentools` بنا شده است.
-- `masjed-alhadi-preview-theme-0.1.9.zip` را نصب کنید؛ قبل از فعال‌سازی، Site Editor را باز کنید و الگوهای خانه، معرفی، گزارشات و نذورات آزمایشی را بازبینی کنید.
+- `masjed-alhadi-preview-theme-0.1.10.zip` را از شاخهٔ آرتیفکت نصب کنید؛ SHA-256 آن باید با جدول بالا تطبیق داشته باشد. قبل از فعال‌سازی، Site Editor را باز کنید و الگوهای خانه، معرفی، گزارشات و نذورات آزمایشی را بازبینی کنید.
 - قالب‌های ذخیره‌شدهٔ `wp_template` ممکن است از فایل قالب اولویت بالاتری داشته باشند؛ برای هر URL، `source=custom`/`theme` را ثبت و اثر آن را جداگانه مقایسه کنید.
 - URLهای فعلی صفحه‌های معرفی و گزارشات را عوض نکنید. مسیر `donations-preview` فقط برای preview است.
 - فعال‌سازی پوسته را فقط بعد از ذخیرهٔ تصویر قبل/بعد و پذیرش صفحات در staging انجام دهید.
