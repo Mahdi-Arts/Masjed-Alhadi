@@ -45,7 +45,7 @@
 
 ## محدودیت شواهد
 
-این یک بازخوانی تنظیمات است، نه پذیرش کامل پنل یا checkout. secretهای FanAva و تنظیمات محرمانهٔ gateway عمداً خوانده نشدند. هیچ پرداخت، سفارش یا آزمون بانکی انجام نشد و به‌جز نصب/فعال‌سازی مجاز WPVibe، تنظیمات Production در این دور تغییر نکردند. وضعیت HPOS فقط از option ثبت شد؛ همگامی جدول‌ها و سازگاری runtime در staging باید بررسی شود. مرجع HPOS: [WooCommerce developer documentation](https://developer.woocommerce.com/docs/features/orders/high-performance-order-storage/enable-hpos).
+این گزارش در ابتدا یک بازخوانی تنظیمات بود؛ secretهای FanAva و تنظیمات محرمانهٔ gateway عمداً خوانده نشدند. در بازبینی تکمیلی ۲ دسامبر ۲۰۲۶، تنظیم حمل‌ونقل WooCommerce برای محصول مجازی از `all` به `disabled` تغییر و پس از reload تأیید شد؛ جزئیات و rollback در `live-preview-deployment-2026-12-02.md` است. هیچ پرداخت، سفارش یا آزمون بانکی انجام نشد. وضعیت HPOS فقط از option ثبت شد؛ همگامی جدول‌ها و سازگاری runtime در staging باید بررسی شود. مرجع HPOS: [WooCommerce developer documentation](https://developer.woocommerce.com/docs/features/orders/high-performance-order-storage/enable-hpos).
 
 ## معماری افزونهٔ فعال FanAva — بازخوانی فایل، ۲ دسامبر ۲۰۲۶
 

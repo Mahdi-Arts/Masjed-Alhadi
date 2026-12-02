@@ -1,6 +1,6 @@
 # Runbook نصب و پذیرش staging مسجد الهادی
 
-**وضعیت:** آماده برای اجرای staging؛ روی `m-hadi.ir` اجرا نشده است.
+**وضعیت:** runbook staging. از زمان انتشار محدود ۲ دسامبر ۲۰۲۶، افزونهٔ نذورات `0.1.12` و تایپوگرافی `1.0.2` روی Production نصب/فعال‌اند و برگهٔ `/donations-preview/` شورت‌کد preview را اجرا می‌کند. این runbook برای staging و تغییرات بعدی است؛ گزارش وضعیت زنده در `live-preview-deployment-2026-12-02.md` ثبت شده است.
 
 **شاخهٔ سورس:** `codex/masjed-alhadi-next-release`
 
@@ -8,17 +8,20 @@
 
 ## مرزهای اجرای فعلی
 
-- WPVibe در `site_info` احراز‌شده اما فقط خواندنی است؛ اتصال نوشتنی و آپلود آزموده نشده.
-- WPVibe `1.24.3` اکنون روی سایت زنده نصب/فعال است و مسیرهای خواندنی کار می‌کنند؛ scope نوشتن آزموده نشده. سایت staging مستقل و backup/restore آزموده‌شده ارائه نشده است.
-- پس این runbook دستور مستقیم Production نیست. اجرای آن فقط روی staging جدا و پس از تأیید backup قابل‌بازگردانی مجاز است.
-- افزونهٔ نذورات `0.1.7` Mock-only است؛ FanAva و هیچ روش پرداخت واقعی را جایگزین یا تغییر نمی‌دهد.
+- نصب ZIP از پنل مرورگر و فعال‌سازی دو افزونه روی Production در این اجرای محدود عملاً انجام و با صفحهٔ عمومی بررسی شد؛ این امر شاهد staging مستقل یا backup کامل میزبان نیست.
+- WPVibe `1.24.3` روی سایت زنده نصب/فعال است. درخواست‌های فعلی این runbook همچنان به دسترسی و امکانات staging/میزبان وابسته‌اند.
+- استفاده از runbook برای تغییرات پوسته، نسخه‌های PHP/WordPress/WooCommerce یا درگاه واقعی روی Production مجاز نیست؛ ابتدا staging جدا و restore آزموده‌شده فراهم شود.
+- افزونهٔ زندهٔ نذورات `0.1.12` فقط در حالت preview فعال است؛ در Production سفارش نمی‌سازد و پرداخت بانکی انجام نمی‌دهد. FanAva یا روش پرداخت موجود دست‌کاری نشده‌اند.
+- پوستهٔ پیش‌فرض `Twenty Twenty-Five` برای fallback نصب شده اما فعال نیست؛ پوستهٔ فعال `Gutentools Kids 0.1.9` باقی مانده است.
+- LiteSpeed Cache `7.9.4` فعال است؛ خانه با `X-LiteSpeed-Cache: hit` پاسخ داد و Cart/Checkout هدر no-cache داشتند. سایر بهینه‌سازی‌ها در این اجرا پیکربندی یا آزموده نشدند.
+- تنظیم `woocommerce_ship_to_countries=disabled` در WooCommerce ذخیره و پس از reload تأیید شد؛ تصویر مالک مشکل بحرانی page cache را ثبت کرده بود. پس از فعال‌سازی LiteSpeed، runtime hit ثبت شد و Site Health کامل `0` مشکل بحرانی گزارش کرد. جزئیات و rollback در گزارش انتشار ثبت شده است.
 
 ## بسته‌های بررسی‌شده
 
 | بسته | نسخه | SHA-256 |
 |---|---:|---|
-| پوستهٔ پیش‌نمایش | `0.1.9` | `2b9c9c9551b4aa12a37dfd94b0934573e607257942201697c7f63adb8eb2c230` |
-| افزونهٔ نذورات آزمایشی | `0.1.7` | `4fc2b4313f84a3bd81523588e5ddcf36e84540ebb17d612133d45ddd78404e52` |
+| پوستهٔ پیش‌نمایش | `0.1.9` | `269cdd9f5a960a94bd50ac941685d1e78b6457bac55cee61af22aa8f5570bb1c` |
+| افزونهٔ نذورات پیش‌نمایش زنده | `0.1.12` | `80c0a982e4ea61458b61833605995bd53fcd7c773e07bd7b653b2bba11095bef` |
 | افزونهٔ تایپوگرافی | `1.0.2` | `2a5a4fb3d5bfd55feabf2c1632ebcc4e0c9b0aeb38735195bdcc8bb255192050` |
 
 آرشیوها در `dist/` هستند. پیش از بارگذاری، در checkout همین commit اجرا شود:
@@ -59,7 +62,7 @@ cd /home/mahdiarts/Studio/Github/Masjed-Alhadi-codex-next
 ### ۳. فرم نذورات آزمایشی
 
 - WooCommerce staging را فعال و واحد فروشگاه و وضعیت HPOS را ثبت کنید.
-- `masjed-alhadi-donations-0.1.7.zip` را فقط روی staging نصب کنید؛ shortcode آن را فقط به برگهٔ آزمایشیِ غیرقابل‌دسترسی عمومی اضافه کنید.
+- نسخهٔ `0.1.12` بستهٔ جاری و نصب‌شده روی Production است؛ در staging نیز همان `dist/masjed-alhadi-donations-0.1.12.zip` با SHA جدول بالا نصب شود تا پذیرش با نسخهٔ زنده هم‌خوان باشد. shortcode آزمایشی را فقط به برگهٔ stagingِ غیرقابل‌دسترسی عمومی اضافه کنید.
 - فقط در `wp-config.php` staging این دو مقدار آزمون را تعریف کنید؛ به هیچ‌وجه آن‌ها را در Production ثبت نکنید:
 
   ```php
@@ -82,6 +85,7 @@ cd /home/mahdiarts/Studio/Github/Masjed-Alhadi-codex-next
 - خانه، معرفی، گزارشات، آرشیو فروشگاه، checkout فعلی و برگهٔ نذورات آزمایشی
 - Tab/Shift+Tab، Escape در dialog، focus visible، zoom `200%`، RTL، متن خطا و محدودیت reduced motion
 - ابزارک‌ها و templateهای ذخیره‌شدهٔ فعلی، header/footer، تصویرهای بدون alt، cache و CDN
+- پس از پذیرش staging، Page Cache روی صفحهٔ خانه و نذورات، exclusion قطعی Cart/Checkout/My Account، وضعیت logged-in، پاک‌سازی cache هنگام ویرایش محتوا، و تکرار Site Health را ثبت کنید. ESI، minify، combine، QUIC.cloud و object cache را بدون اثبات سازگاری و مالکیت سرویس فعال نکنید.
 
 اگر قالب یا افزونه در Site Editor خطای validation بدهد، checkout تغییر کند، راه‌های پرداخت موجود حذف شوند، callback ناخواسته اجرا شود یا rollback قطعی نباشد، همان مرحله را متوقف و backup را restore کنید.
 
