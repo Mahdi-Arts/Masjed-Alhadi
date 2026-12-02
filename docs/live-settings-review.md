@@ -94,3 +94,12 @@
 تصویر تازهٔ مالک صفحهٔ `Tools > Site Health` را با یک مشکل بحرانی نشان می‌دهد: آزمون کش برگه، میانگین پاسخ `841ms` را بالاتر از آستانهٔ `600ms` گزارش کرده و در همان اجرا header کش را پیدا نکرده است. در بازخوانی احرازشدهٔ بعدی، endpoint داخلی `/wp-site-health/v1/tests/page-cache` نتیجهٔ `good` داد؛ میانگین سه درخواست `117ms` و headerهای `etag` و `x-litespeed-cache` را شناسایی کرد. `cache type` نیز `object_cache=default` و نبود drop-in دائمی را گزارش می‌کند؛ این موضوع با وجود page cache تناقض ندارد.
 
 **نتیجه:** هشدار تصویر در آزمون زندهٔ تازه بازتولید نشد و فعلاً تغییر تنظیمات یا purge کش لازم تشخیص داده نشد. این بررسی endpoint آزمون را خوانده است، نه بازخوانی مجدد تمام صفحهٔ Site Health در مرورگر؛ وضعیت فهرست کامل هشدارها `PARTIAL / NOT_VERIFIED` می‌ماند. زمان `network_ms` چندثانیه‌ای WPVibe در `site_info` معیار زمان پاسخ WordPress نیست و با میانگین داخلی آزمون page-cache یکی نیست.
+
+## بازخوانی تکمیلی Site Health و صف — ۳ دسامبر ۲۰۲۶
+
+- بازخوانی تازهٔ `/wp-site-health/v1/tests/page-cache` همچنان `good` بود؛ میانگین ثبت‌شده `107ms` و headerهای `etag` و `x-litespeed-cache` شناسایی شدند. این یک اجرای جدا از نمونهٔ قبلی `117ms` است؛ اختلاف میانگین‌ها طبیعی است و هیچ‌کدام به‌تنهایی ثبات بلندمدت را اثبات نمی‌کند.
+- `wp cron test` با exit code صفر و `spawn_status_code=200` گزارش داد که فراخوانی WP-Cron کار می‌کند. این بررسی، وجود و زمان موعد event مشخص `action_scheduler_run_queue` را تأیید نمی‌کند.
+- `wp cache type` مقدار `object_cache=default` و `drop_in=false` داد؛ کش پایدار object cache نصب/فعال‌شده تأیید نشد.
+- تب مدیریت باز روی `Tools > Scheduled Actions`, `status=pending`, `paged=2` بود. در درخت دسترس‌پذیری همان صفحه دو ردیف با hookهای `woocommerce_refresh_order_count_cache` (شناسهٔ `2470`) و `woocommerce_geoip_updater` (شناسهٔ `2447`) دیده شد. این فقط بخش صفحهٔ دوم است و اثبات نمی‌کند کل صف موعدگذشته است یا با هشدار WP-Cron رابطه دارد.
+- گرفتن screenshot از تب مدیریت به timeout خورد. هیچ action اجرا، لغو یا حذف نشد. `WPVibe` فهرست `cron event list` را به سقف مصرف روزانه موکول کرد؛ بنابراین زمان موعد event مورد هشدار هنوز `NOT_VERIFIED` است.
+- `PHP 8.1.34` همچنان از `site_info` تأیید شده و باید در staging با نسخهٔ پشتیبانی‌شده و سازگاری همهٔ افزونه‌های مالی/WooCommerce بررسی شود. هیچ نسخه یا افزونه‌ای از این صفحه به‌روزرسانی نشد.
