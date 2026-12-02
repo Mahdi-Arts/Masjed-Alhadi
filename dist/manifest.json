@@ -1,7 +1,7 @@
 {
-  "source_commit": "131444333b66c35f02877abbdb4111fa2c716780",
-  "source_worktree_dirty": true,
-  "generated_utc": "2026-12-02T15:25:43Z",
+  "source_commit": "a66c188c23638b066580a3f14ca8d9d03f4085e5",
+  "source_worktree_dirty": false,
+  "generated_utc": "2026-12-02T15:27:34Z",
   "packages": [
     {
       "file": "masjed-alhadi-donations-0.1.10.zip",
