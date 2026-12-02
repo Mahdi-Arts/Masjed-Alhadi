@@ -79,7 +79,7 @@
 			amountList.append(label);
 		}
 		selected.hidden = codes.size === 0;
-		submit.disabled = codes.size === 0;
+		submit.disabled = !MasjedDonation.mockEnabled || codes.size === 0;
 		updateTotal();
 	}
 
@@ -174,6 +174,7 @@
 	});
 
 	submit.addEventListener('click', async () => {
+		if (!MasjedDonation.mockEnabled) return;
 		setError('');
 		const rows = collectRows();
 		const total = rows.reduce((sum, item) => sum + item.amount, 0);

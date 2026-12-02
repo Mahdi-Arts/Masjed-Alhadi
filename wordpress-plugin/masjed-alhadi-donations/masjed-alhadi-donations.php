@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Masjed Alhadi Donations (Local Test)
- * Description: Local-only donation form that records pending WooCommerce orders; it does not connect to a bank.
- * Version: 0.1.7
+ * Plugin Name: Masjed Alhadi Donations (Preview)
+ * Description: Public read-only donation preview; pending WooCommerce orders are available only in explicitly enabled non-production environments.
+ * Version: 0.1.8
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Text Domain: masjed-alhadi-donations
@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 final class Masjed_Alhadi_Donations {
-	const VERSION = '0.1.7';
+	const VERSION = '0.1.8';
 	const SHORTCODE = 'masjed_alhadi_donations';
 	const AJAX_CREATE = 'masjed_alhadi_create_order';
 	const AJAX_SIMULATE = 'masjed_alhadi_simulate_result';
@@ -112,11 +112,14 @@ final class Masjed_Alhadi_Donations {
 		exit;
 	}
 
-	public static function render_shortcode() {
+	public static function render_shortcode( $atts = array() ) {
+		$atts = shortcode_atts( array( 'preview' => 'no' ), $atts, self::SHORTCODE );
+		$preview_only = ! self::mock_enabled();
+		$preview_requested = 'yes' === $atts['preview'];
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			return '<div class="mad-notice" role="status">برای نمایش فرم، WooCommerce باید فعال باشد.</div>';
 		}
-		if ( ! self::mock_enabled() ) {
+		if ( $preview_only && ! $preview_requested ) {
 			return '<div class="mad-notice" role="status">مسیر پرداخت این صفحه هنوز برای محیط آزمایشی فعال نشده است.</div>';
 		}
 		wp_enqueue_style( 'masjed-alhadi-donations' );
@@ -132,11 +135,12 @@ final class Masjed_Alhadi_Donations {
 		);
 		ob_start();
 		?>
-		<section class="mad-root" dir="rtl" aria-labelledby="mad-title">
+		<section class="mad-root<?php echo $preview_only ? ' mad-root--preview' : ''; ?>" dir="rtl" aria-labelledby="mad-title">
 			<header class="mad-heading">
-				<p class="mad-eyebrow">درگاه آزمایشی مسجد الهادی</p>
+				<p class="mad-eyebrow"><?php echo $preview_only ? 'پیش‌نمایش طراحی نذورات مسجد الهادی' : 'درگاه آزمایشی مسجد الهادی'; ?></p>
 				<h2 id="mad-title">نیت‌های خیر خود را انتخاب کنید</h2>
 				<p>می‌توانید چند نیت را برگزینید. مبلغ هر نیت در گام بعد جداگانه وارد می‌شود.</p>
+				<?php if ( $preview_only ) : ?><p class="mad-notice" role="status">این صفحه فقط برای بررسی طراحی و نیت‌هاست. ثبت سفارش و پرداخت در سایت زنده فعلاً غیرفعال است.</p><?php endif; ?>
 			</header>
 			<div class="mad-groups">
 		<?php $group_index = 0; foreach ( $groups as $group_title => $codes ) : $group_index++; ?>
@@ -171,8 +175,8 @@ final class Masjed_Alhadi_Donations {
 				<p class="mad-location-status" role="status">فهرست شهرها از دادهٔ محلی بارگذاری می‌شود.</p>
 			</fieldset>
 			<p class="mad-error" role="alert" hidden></p>
-			<button class="mad-submit" type="button" disabled>ثبت سفارش آزمایشی</button>
-			<p class="mad-privacy">هیچ اطلاعات کارت یا مشخصات شخصی دریافت نمی‌شود. نتیجه فقط شبیه‌سازی است و پرداخت بانکی انجام نمی‌دهد.</p>
+			<button class="mad-submit" type="button" disabled><?php echo $preview_only ? 'پرداخت پس از اتصال درگاه فعال می‌شود' : 'ثبت سفارش آزمایشی'; ?></button>
+			<p class="mad-privacy"><?php echo $preview_only ? 'این پیش‌نمایش اطلاعات شخصی یا کارت بانکی دریافت نمی‌کند و سفارشی ثبت نمی‌کند.' : 'هیچ اطلاعات کارت یا مشخصات شخصی دریافت نمی‌شود. نتیجه فقط شبیه‌سازی است و پرداخت بانکی انجام نمی‌دهد.'; ?></p>
 			<section class="mad-result" aria-live="polite" hidden>
 				<h3>سفارش آزمایشی ثبت شد</h3>
 				<p class="mad-receipt"></p>
