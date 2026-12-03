@@ -1,7 +1,7 @@
 {
-  "source_commit": "27b23afff699045b6223f66ce7a544b93ae0a0dd",
+  "source_commit": "3ee0a9ce3f5a737ccd35d7109cdb8d6c225b0373",
   "source_worktree_dirty": false,
-  "generated_utc": "2026-12-03T00:40:15Z",
+  "generated_utc": "2026-12-03T09:39:33Z",
   "packages": [
     {
       "file": "masjed-alhadi-donations-0.1.10.zip",
@@ -26,6 +26,11 @@
       "source_commit": "1912030996998aceba16872b1144751ac359ce73"
     },
     {
+      "file": "masjed-alhadi-donations-0.1.15.zip",
+      "sha256": "426af8b0b70156c3e543cad451b7344254383f279fcce0ad218bdb6cdd3be3c2",
+      "source_commit": "3ee0a9ce3f5a737ccd35d7109cdb8d6c225b0373"
+    },
+    {
       "file": "masjed-alhadi-donations-0.1.8.zip",
       "sha256": "27c6fbd6c94631a2025b47cb03747cf858825d67fe20a4752e21d08487362c46"
     },
@@ -48,7 +53,7 @@
   ],
   "versions": {
     "theme": "0.1.10",
-    "donations_plugin": "0.1.14",
+    "donations_plugin": "0.1.15",
     "typography_plugin": "1.0.2"
   },
   "payment_mode": "mock-only; no live bank gateway"
