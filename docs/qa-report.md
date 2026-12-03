@@ -351,3 +351,11 @@ WordPress Playground محلی در `http://127.0.0.1:8899/` بازبینی شد.
 - local `0.1.14` رندر کارت‌های تصویری را از CSS background به عنصر تصویر با ابعاد صریح، `loading="lazy"` و `decoding="async"` تغییر می‌دهد. `bash scripts/qa.sh` پس از تغییر ۷ آزمون API محلی و gateهای ایستا را `PASS` کرد. Chrome با viewport موبایل `390×844` هر هفت فایل را با موفقیت decode کرد و اسکرین‌شات کامل هفت کارت در [تصویر محلی 118](qa/screenshots/118-local-lazy-cards-mobile-2026-12-03.png) بازبینی شد. روی fixture HTTP هر هفت تصویر پیش از پیمایش دریافت شدند؛ صرفه‌جویی انتقال از lazy loading در این صفحه اثبات نشد.
 - افزونهٔ `0.1.14` هنوز فقط در checkout محلی است؛ Production نسخهٔ قبلی را دارد. این اجرا سفارش، checkout، callback بانکی یا سایت زنده را تغییر نداد.
 - خط‌پایهٔ سه بار سرد `/donations-preview/` و محدودیت‌های شبکه در [گزارش عملکرد](performance-baseline.md) ثبت شد؛ median LCP برابر `2.820 s` و انتقال median برابر `980,597 B` بود. یک اجرای بسیار کند وجود داشت و داده field/CrUX نیست.
+
+## تازه‌خوانی Site Health و cron — ۳ دسامبر ۲۰۲۶، حدود ۰۰:۴۴ UTC
+
+`site_info` از WPVibe اتصال احرازشدهٔ حساب Administrator را با scope صریح «Authenticated read only; publishing and uploads not tested» گزارش کرد. WordPress `7.1.5`، PHP `8.1.34` و پوستهٔ `Gutentools Kids 0.1.9` فعال‌اند. این خواندن اطلاعاتی از وضعیت جاری است و scope نوشتن را اثبات نمی‌کند.
+
+`cron event list`، رویداد `action_scheduler_run_queue` را برای `00:44:49` با schedule برابر `every_minute` نشان داد. فرمان read-only `cron test` پیام «WP-Cron spawning is working as expected» و `spawn_status_code=200` داد. این دو شاهد اجرای cron را در همین زمان تأیید می‌کنند؛ سلامت کامل صف Action Scheduler یا تکمیل کارهای ناموفق را اثبات نمی‌کنند. هیچ event اجرا یا حذف نشد.
+
+در نتیجه، مورد بحرانی و پیشنهادهای تصویر مالک باید به‌عنوان snapshot زمان ثبت حفظ شوند. وضعیت تازهٔ cache از تست داخلی قبلی `page-cache=good` و میانگین `156ms` همراه `etag`/`x-litespeed-cache` است؛ پنل Site Health در مرورگر پس از تصویر بازخوانی نشد. PHP به‌روزرسانی نشد، object cache دائمی نصب/فعال نیست و بررسی backup/staging هنوز لازم است.
