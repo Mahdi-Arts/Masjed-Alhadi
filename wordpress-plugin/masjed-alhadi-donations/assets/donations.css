@@ -58,23 +58,10 @@
 	transition: transform .24s ease, box-shadow .24s ease;
 }
 .mad-group:hover { transform: translateY(-4px); box-shadow: 0 20px 38px #123d3520; }
-.mad-group::before {
-	content: "";
-	display: block;
-	height: 156px;
-	margin: 0 -20px 10px;
-	background-color: var(--mad-green);
-	background-position: center 48%;
-	background-size: cover;
-}
-.mad-group--1::before { background-image: linear-gradient(0deg,#0b2b2699,#0b2b2600 62%),url("cards/mosque.webp"); }
-.mad-group--2::before { background-image: linear-gradient(0deg,#0b2b2699,#0b2b2600 62%),url("cards/religious.webp"); }
-.mad-group--3::before { background-image: linear-gradient(0deg,#0b2b2699,#0b2b2600 62%),url("cards/aid.webp"); }
-.mad-group--4::before { background-image: linear-gradient(0deg,#0b2b2699,#0b2b2600 62%),url("cards/monthly.webp"); }
-.mad-group--5::before { background-image: linear-gradient(0deg,#0b2b2699,#0b2b2600 62%),url("cards/bread.webp"); }
-.mad-group--6::before { background-image: linear-gradient(0deg,#0b2b2699,#0b2b2600 62%),url("cards/sacrifice.webp"); }
-.mad-group--7::before { background-image: linear-gradient(0deg,#0b2b2699,#0b2b2600 62%),url("cards/general.webp"); }
-.mad-group legend { float: right; width: 100%; margin: -63px 0 22px; padding: 8px 0; color: #fff; font-size: 1.12rem; font-weight: var(--mad-weight-extrabold); text-shadow: 0 1px 5px #0008; }
+.mad-card-art { position: relative; height: 156px; margin: 0 -20px 10px; overflow: hidden; background: var(--mad-green); }
+.mad-card-art::after { position: absolute; inset: 0; background: linear-gradient(0deg,#0b2b2699,#0b2b2600 62%); content: ""; pointer-events: none; }
+.mad-card-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.mad-group legend { position: absolute; inset-block-start: 108px; inset-inline-start: 20px; z-index: 2; margin: 0; padding: 8px 0; color: #fff; font-size: 1.12rem; font-weight: var(--mad-weight-extrabold); text-shadow: 0 1px 5px #0008; }
 .mad-options { display: grid; gap: 8px; clear: both; }
 .mad-option { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 8px 9px; border: 1px solid transparent; border-radius: 11px; color: var(--mad-ink); cursor: pointer; font-weight: var(--mad-weight-medium); }
 .mad-option:hover { border-color: var(--mad-line); background: #f7f3e8; }
@@ -122,8 +109,8 @@
 	.mad-heading { margin-bottom: 20px; }
 	.mad-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 	.mad-group { padding: 0 12px 12px; border-radius: 16px; }
-	.mad-group::before { height: 116px; margin-inline: -12px; }
-	.mad-group legend { margin-top: -56px; margin-bottom: 18px; font-size: .95rem; }
+	.mad-card-art { height: 116px; margin-inline: -12px; }
+	.mad-group legend { inset-block-start: 60px; inset-inline-start: 12px; font-size: .95rem; }
 	.mad-option { gap: 7px; padding: 7px 4px; font-size: .8rem; }
 	.mad-option small { font-size: .61rem; white-space: normal; }
 	.mad-amounts { grid-template-columns: 1fr; }

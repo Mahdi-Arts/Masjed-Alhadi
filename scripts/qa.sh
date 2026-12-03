@@ -25,6 +25,12 @@ for asset in styles.css app.js payment.js favicon.svg wordpress-plugin/masjed-al
   test -f "$asset"
 done
 
+for card in mosque religious aid monthly bread sacrifice general; do
+  test -f "wordpress-plugin/masjed-alhadi-donations/assets/cards/$card.webp"
+done
+rg -q 'loading="lazy" decoding="async"' wordpress-plugin/masjed-alhadi-donations/masjed-alhadi-donations.php
+rg -q '\.mad-groups .*align-items: start' wordpress-plugin/masjed-alhadi-donations/assets/donations.css
+
 for template in \
   'templates/page-آشنایی-با-موسسه-خیریه.html' \
   'templates/page-گزارشات.html'; do

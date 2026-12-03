@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Masjed Alhadi Donations (Preview)
  * Description: Public read-only donation preview; pending WooCommerce orders are available only in explicitly enabled non-production environments.
- * Version: 0.1.13
+ * Version: 0.1.14
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Text Domain: masjed-alhadi-donations
@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 final class Masjed_Alhadi_Donations {
-	const VERSION = '0.1.13';
+	const VERSION = '0.1.14';
 	const SHORTCODE = 'masjed_alhadi_donations';
 	const AJAX_CREATE = 'masjed_alhadi_create_order';
 	const AJAX_SIMULATE = 'masjed_alhadi_simulate_result';
@@ -133,6 +133,15 @@ final class Masjed_Alhadi_Donations {
 			'قربانی' => array( 'sheep', 'aqiqah' ),
 			'نذرعام' => array( 'general' ),
 		);
+		$group_images = array(
+			1 => 'mosque.webp',
+			2 => 'religious.webp',
+			3 => 'aid.webp',
+			4 => 'monthly.webp',
+			5 => 'bread.webp',
+			6 => 'sacrifice.webp',
+			7 => 'general.webp',
+		);
 		ob_start();
 		?>
 		<section class="mad-root<?php echo $preview_only ? ' mad-root--preview' : ''; ?>" dir="rtl" aria-labelledby="mad-title">
@@ -146,6 +155,7 @@ final class Masjed_Alhadi_Donations {
 		<?php $group_index = 0; foreach ( $groups as $group_title => $codes ) : $group_index++; ?>
 				<fieldset class="mad-group mad-group--<?php echo (int) $group_index; ?>">
 					<legend><?php echo esc_html( $group_title ); ?></legend>
+					<div class="mad-card-art" aria-hidden="true"><img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/cards/' . $group_images[ $group_index ] ); ?>" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
 					<div class="mad-options">
 					<?php foreach ( $codes as $code ) :
 						$is_restricted = in_array( $code, self::$restricted, true );
