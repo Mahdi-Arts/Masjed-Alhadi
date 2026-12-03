@@ -30,6 +30,25 @@ for card in mosque religious aid monthly bread sacrifice general; do
 done
 rg -q 'loading="lazy" decoding="async"' wordpress-plugin/masjed-alhadi-donations/masjed-alhadi-donations.php
 rg -q '\.mad-groups .*align-items: start' wordpress-plugin/masjed-alhadi-donations/assets/donations.css
+python3 - <<'PY_DONATION_UI'
+from pathlib import Path
+php_path=Path('wordpress-plugin/masjed-alhadi-donations/masjed-alhadi-donations.php')
+js_path=Path('wordpress-plugin/masjed-alhadi-donations/assets/donations.js')
+css_path=Path('wordpress-plugin/masjed-alhadi-donations/assets/donations.css')
+php=php_path.read_text()
+js=js_path.read_text()
+css=css_path.read_text()
+intent=php.index('data-step="intents"')
+details=php.index('data-step="details"')
+amounts=php.index('class="mad-amounts"')
+assert intent < amounts and details < amounts, 'amount entry must be inside the second step, after intent selection'
+assert php.index('class="mad-continue"') < details, 'continue action must follow the intent cards'
+assert 'class="mad-back"' in php and 'class="mad-step-indicator"' in php, 'two-step navigation is incomplete'
+assert "continueButton.addEventListener('click'" in js and 'backButton.addEventListener' in js, 'step navigation handlers are missing'
+assert 'stepTitle.focus()' in js and 'firstSelected || continueButton).focus()' in js, 'step transitions must move keyboard focus'
+assert 'data-step-indicator' in js and '.mad-root [hidden]' in css, 'step visibility and progress semantics are missing'
+assert "Version: 0.1.15" in php and "const VERSION = '0.1.15'" in php, 'plugin header/runtime versions differ'
+PY_DONATION_UI
 
 for template in \
   'templates/page-آشنایی-با-موسسه-خیریه.html' \

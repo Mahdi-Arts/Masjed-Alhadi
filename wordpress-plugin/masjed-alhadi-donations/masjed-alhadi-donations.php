@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Masjed Alhadi Donations (Preview)
  * Description: Public read-only donation preview; pending WooCommerce orders are available only in explicitly enabled non-production environments.
- * Version: 0.1.14
+ * Version: 0.1.15
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Text Domain: masjed-alhadi-donations
@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 final class Masjed_Alhadi_Donations {
-	const VERSION = '0.1.14';
+	const VERSION = '0.1.15';
 	const SHORTCODE = 'masjed_alhadi_donations';
 	const AJAX_CREATE = 'masjed_alhadi_create_order';
 	const AJAX_SIMULATE = 'masjed_alhadi_simulate_result';
@@ -151,6 +151,11 @@ final class Masjed_Alhadi_Donations {
 				<p>می‌توانید چند نیت را برگزینید. مبلغ هر نیت در گام بعد جداگانه وارد می‌شود.</p>
 				<?php if ( $preview_only ) : ?><p class="mad-notice" role="status">این صفحه فقط برای بررسی طراحی و نیت‌هاست. ثبت سفارش و پرداخت در سایت زنده فعلاً غیرفعال است.</p><?php endif; ?>
 			</header>
+			<ol class="mad-step-indicator" aria-label="مراحل نذر">
+				<li data-step-indicator="intents" aria-current="step"><span>۱</span> انتخاب نیت</li>
+				<li data-step-indicator="details"><span>۲</span> مبلغ و مرور</li>
+			</ol>
+			<div class="mad-step mad-step--intents" data-step="intents">
 			<div class="mad-groups">
 		<?php $group_index = 0; foreach ( $groups as $group_title => $codes ) : $group_index++; ?>
 				<fieldset class="mad-group mad-group--<?php echo (int) $group_index; ?>">
@@ -171,6 +176,12 @@ final class Masjed_Alhadi_Donations {
 				</fieldset>
 			<?php endforeach; ?>
 			</div>
+			<p class="mad-selection-count" role="status" aria-live="polite">هنوز نیتی انتخاب نشده است.</p>
+			<button class="mad-continue" type="button" disabled>ادامه برای تعیین مبلغ</button>
+			<p class="mad-step-hint">مبلغ در این مرحله نمایش داده نمی‌شود؛ پس از انتخاب نیت، برای ادامه دکمه را بزنید.</p>
+			</div>
+			<div class="mad-step mad-step--details" data-step="details" hidden>
+				<h3 class="mad-step-title" tabindex="-1">مبلغ نیت‌ها و مرور نهایی</h3>
 			<div class="mad-selected" hidden>
 				<h3>نیت‌های انتخاب‌شده</h3>
 				<div class="mad-amounts"></div>
@@ -185,7 +196,10 @@ final class Masjed_Alhadi_Donations {
 				<p class="mad-location-status" role="status">فهرست شهرها از دادهٔ محلی بارگذاری می‌شود.</p>
 			</fieldset>
 			<p class="mad-error" role="alert" hidden></p>
-			<button class="mad-submit" type="button" disabled><?php echo $preview_only ? 'پرداخت پس از اتصال درگاه فعال می‌شود' : 'ثبت سفارش آزمایشی'; ?></button>
+			<div class="mad-step-actions">
+				<button class="mad-back" type="button">بازگشت به انتخاب نیت</button>
+				<button class="mad-submit" type="button" disabled><?php echo $preview_only ? 'پرداخت پس از اتصال درگاه فعال می‌شود' : 'ثبت سفارش آزمایشی'; ?></button>
+			</div>
 			<p class="mad-privacy"><?php echo $preview_only ? 'این پیش‌نمایش اطلاعات شخصی یا کارت بانکی دریافت نمی‌کند و سفارشی ثبت نمی‌کند.' : 'هیچ اطلاعات کارت یا مشخصات شخصی دریافت نمی‌شود. نتیجه فقط شبیه‌سازی است و پرداخت بانکی انجام نمی‌دهد.'; ?></p>
 			<section class="mad-result" aria-live="polite" hidden>
 				<h3>سفارش آزمایشی ثبت شد</h3>
@@ -200,6 +214,7 @@ final class Masjed_Alhadi_Donations {
 				<p class="mad-ledger-note">در همهٔ حالت‌ها، سفارش WooCommerce پرداخت‌شده ثبت نمی‌شود؛ نتیجهٔ شبیه‌سازی سند پرداخت بانکی نیست.</p>
 				<button class="mad-new-attempt" type="button">شروع نذر جدید</button>
 			</section>
+			</div>
 		</section>
 		<?php
 		return ob_get_clean();

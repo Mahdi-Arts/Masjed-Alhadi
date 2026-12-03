@@ -4,6 +4,12 @@
 	if (!root || !window.MasjedDonation) return;
 
 	const boxes = Array.from(root.querySelectorAll('.mad-option input:not(:disabled)'));
+	const intentStep = root.querySelector('[data-step="intents"]');
+	const detailsStep = root.querySelector('[data-step="details"]');
+	const continueButton = root.querySelector('.mad-continue');
+	const backButton = root.querySelector('.mad-back');
+	const stepTitle = root.querySelector('.mad-step-title');
+	const selectionCount = root.querySelector('.mad-selection-count');
 	const selected = root.querySelector('.mad-selected');
 	const amountList = root.querySelector('.mad-amounts');
 	const totalNode = root.querySelector('.mad-total strong');
@@ -79,8 +85,29 @@
 			amountList.append(label);
 		}
 		selected.hidden = codes.size === 0;
+		continueButton.disabled = codes.size === 0;
+		selectionCount.textContent = codes.size ? format(codes.size) + ' نیت انتخاب شده است.' : 'هنوز نیتی انتخاب نشده است.';
 		submit.disabled = !MasjedDonation.mockEnabled || codes.size === 0;
 		updateTotal();
+	}
+
+	function showStep(step, focus = true) {
+		const showDetails = step === 'details';
+		intentStep.hidden = showDetails;
+		detailsStep.hidden = !showDetails;
+		root.querySelectorAll('[data-step-indicator]').forEach(item => {
+			if (item.dataset.stepIndicator === step) item.setAttribute('aria-current', 'step');
+			else item.removeAttribute('aria-current');
+		});
+		if (!focus) return;
+		if (showDetails) {
+			stepTitle.focus();
+			stepTitle.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+		} else {
+			const firstSelected = boxes.find(box => box.checked);
+			(firstSelected || continueButton).focus();
+			intentStep.scrollIntoView({ behavior: 'auto', block: 'start' });
+		}
 	}
 
 	function updateTotal() {
@@ -137,6 +164,7 @@
 		citySelect.disabled = true;
 		renderSelected();
 		invalidateOrder();
+		showStep('intents');
 	});
 
 	async function post(action, values) {
@@ -148,6 +176,11 @@
 	}
 
 	boxes.forEach(box => box.addEventListener('change', renderSelected));
+	continueButton.addEventListener('click', () => {
+		if (boxes.every(box => !box.checked)) return;
+		showStep('details');
+	});
+	backButton.addEventListener('click', () => showStep('intents'));
 	provinceSelect.addEventListener('change', () => {
 		citySelect.replaceChildren(new Option(provinceSelect.value ? 'انتخاب شهر' : 'ابتدا استان را انتخاب کنید', ''));
 		citySelect.disabled = !provinceSelect.value;
@@ -208,7 +241,7 @@
 			setError(failure.message || 'سفارش ثبت نشد.');
 		} finally {
 			submit.textContent = 'ثبت سفارش آزمایشی';
-			submit.disabled = boxes.every(box => !box.checked);
+			submit.disabled = !MasjedDonation.mockEnabled || boxes.every(box => !box.checked);
 		}
 	});
 

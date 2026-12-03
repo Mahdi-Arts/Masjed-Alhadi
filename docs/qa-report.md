@@ -359,3 +359,42 @@ WordPress Playground محلی در `http://127.0.0.1:8899/` بازبینی شد.
 `cron event list`، رویداد `action_scheduler_run_queue` را برای `00:44:49` با schedule برابر `every_minute` نشان داد. فرمان read-only `cron test` پیام «WP-Cron spawning is working as expected» و `spawn_status_code=200` داد. این دو شاهد اجرای cron را در همین زمان تأیید می‌کنند؛ سلامت کامل صف Action Scheduler یا تکمیل کارهای ناموفق را اثبات نمی‌کنند. هیچ event اجرا یا حذف نشد.
 
 در نتیجه، مورد بحرانی و پیشنهادهای تصویر مالک باید به‌عنوان snapshot زمان ثبت حفظ شوند. وضعیت تازهٔ cache از تست داخلی قبلی `page-cache=good` و میانگین `156ms` همراه `etag`/`x-litespeed-cache` است؛ پنل Site Health در مرورگر پس از تصویر بازخوانی نشد. PHP به‌روزرسانی نشد، object cache دائمی نصب/فعال نیست و بررسی backup/staging هنوز لازم است.
+
+## بازطراحی دو مرحله‌ای پیش‌نمایش و smoke test رابط — افزونهٔ 0.1.15، ۳ دسامبر ۲۰۲۶
+
+در بازبینی منبع متوجه شدیم نسخهٔ محلی `0.1.14` با انتخاب چک‌باکس، ورودی مبلغ را در همان صفحهٔ کارت‌ها و پایین کارت‌ها نشان می‌داد؛ این با خواستهٔ صریح «مبلغ فقط در صفحهٔ پرداخت» و مشخصات دو گام هم‌خوان نبود. نسخهٔ محلی `0.1.15` ساختار را به مرحلهٔ انتخاب نیت و مرحلهٔ مبلغ/مرور جدا کرد. مبلغ‌ها تا فشردن ادامه در بخش مخفی می‌مانند؛ دکمهٔ بازگشت انتخاب و مقدارهای واردشده را نگه می‌دارد. دکمه‌های مرحله و انتقال فوکوس برای کیبورد اضافه شدند.
+
+برای آزمون مرورگر، fixture محلی HTTP با HTML هم‌ساختار template و فایل‌های واقعی CSS/JS/تصاویر ساخته شد؛ این **رندر مستقیم PHP یا اجرای کامل WordPress نیست**. در Chrome `158` بررسی شد: ۳۱ استان بار شدند؛ دو نیت هم‌زمان انتخاب شدند؛ مرحلهٔ اول مبلغ قابل‌مشاهده نداشت؛ ادامه ۲ ورودی مبلغ را نشان داد و فوکوس را به عنوان مرحله برد؛ مبلغ فارسی به جمع `۳۵٬۰۰۰ تومان` تبدیل شد؛ تغییر استان شهر را پاک کرد؛ بازگشت فوکوس را به نیت منتخب برد و هر دو انتخاب و مبلغ را حفظ کرد. در حالت پیش‌نمایش دکمهٔ ثبت سفارش غیرفعال ماند و شمارندهٔ POST صفر بود. آزمون اعتبارسنجی محلی با مبلغ کمتر از حداقل پیام خطا نشان داد و POST نفرستاد.
+
+| viewport | client width | scroll width | نتیجه |
+|---|---:|---:|---|
+| موبایل `390×844` | 390 | 390 | PASS، هر دو مرحله |
+| تبلت `768×1024` | 768 | 768 | PASS، هر دو مرحله |
+| دسکتاپ `1440×1000` | 1440 | 1440 | PASS، هر دو مرحله |
+| عرض معادل بزرگ‌نمایی ۲۰۰٪ (`195px` CSS) | 195 | 195 | PASS، بدون overflow افقی |
+
+با `prefers-reduced-motion: reduce` مدت transition کارت `0.01ms` بود. تصاویر [مرحلهٔ انتخاب موبایل](qa/screenshots/119-local-donations-step1-mobile-390-2026-12-03.png)، [مرحلهٔ مبلغ موبایل](qa/screenshots/120-local-donations-step2-mobile-390-2026-12-03.png)، [انتخاب تبلت](qa/screenshots/122-local-donations-step1-tablet-768-2026-12-03.png)، [مبلغ تبلت](qa/screenshots/121-local-donations-step2-tablet-768-2026-12-03.png)، [انتخاب دسکتاپ](qa/screenshots/122-local-donations-step1-desktop-1440-2026-12-03.png) و [مبلغ دسکتاپ](qa/screenshots/121-local-donations-step2-desktop-1440-2026-12-03.png) هستند. `bash scripts/qa.sh` به‌علاوهٔ ۷ آزمون API و بررسی قرارداد دو مرحله‌ای را `PASS` کرد. `php -l` در این محیط قابل اجرا نیست؛ PHP CLI نصب نیست.
+
+آزمون واقعی Tab/Shift+Tab در Chromium نیز انجام شد: فوکوس متوالی از `mosque-current` به `mosque-ahlbayt` و سپس `fitr` رفت؛ `khums` غیرفعال بود و از ترتیب فوکوس رد شد. `Shift+Tab` به `mosque-ahlbayt` برگشت. هیچ کنترل داخل گام مخفی focusable نبود و هر کنترل فعال outline کانونی `solid` داشت.
+
+نسخهٔ `0.1.15` هنوز محلی است و روی Production نصب نشده؛ صفحهٔ عمومی در آخرین خواندن با assetهای افزونهٔ `0.1.12` سرو می‌شد. پذیرش واقعی HTML تولیدشده توسط PHP، فعال‌سازی روی WordPress/staging و آزمون checkout هنوز لازم است.
+
+## بازخوانی زنده پس از تصویر جدید Site Health — ۳ دسامبر ۲۰۲۶
+
+تصویر تازهٔ مالک از `/wp-admin/site-health.php` در [شاهد 123](qa/screenshots/123-owner-live-site-health-2026-12-03.png) نگه‌داری شد. در همان اجرای صفحه، Site Health یک مشکل بحرانیِ page cache، میانگین پاسخ `841 ms` در برابر حد پیشنهادی `600 ms` و نبود هدرهای cache را نشان می‌دهد. چهار پیشنهاد نیز دیده می‌شود؛ از جمله ارتقای PHP `8.1.34` و رویداد دیرکردهٔ `action_scheduler_run_queue`. این اعداد snapshot صفحهٔ ارسال‌شده‌اند.
+
+بازخوانی احرازشدهٔ WPVibe در `2026-12-03T07:14:49Z` هنوز سایت «محبان هادی»، WordPress `7.1.5`، PHP `8.1.34`، پوستهٔ فعال `Gutentools Kids 0.1.9` و ۱۲ افزونهٔ فعال را گزارش کرد. scope اتصال صریحاً `Authenticated read only; publishing and uploads not tested` است. زمان اتصال WPVibe `5152 ms` بود که عمدتاً `5116 ms` آن در بخش network و `36 ms` در PHP میزبان گزارش شد؛ این زمان، benchmark بارگذاری صفحهٔ عمومی نیست.
+
+ممیزی یک‌بارهٔ Lighthouse موبایل روی `https://m-hadi.ir/` امتیازهای Performance `95` (LCP `2.8s`، CLS `0.005`، TBT `0ms`، FCP `1.3s`)، Accessibility `100`، Best Practices `100` و SEO `92` داد. فرصت‌های عملکردی گزارش‌شده: minify کردن حدود `2 KiB` CSS و کاهش حدود `23 KiB` CSS استفاده‌نشده؛ مشکل SEO: نبود meta description. دادهٔ CrUX/field موجود نبود و نوسان آزمایشگاهی ابزار حدود `±5–15` امتیاز ذکر شده است. این ممیزی صفحهٔ خانه است و جای اندازه‌گیری Site Health داخل وردپرس یا صفحهٔ نذورات را نمی‌گیرد.
+
+بنابراین cache warning تصویر در این نوبت از طریق UI دوباره اجرا نشد و وضعیت جاری آن **PARTIAL / NOT_REVERIFIED** است؛ نتیجهٔ خوب Lighthouse، هدر cache یا رفع مشکل حیاتی پنل را ثابت نمی‌کند. هیچ تنظیم، افزونه، cache، PHP یا دادهٔ Production تغییر داده نشد. PHP Upgrade و تنظیم server/cache به دسترسی میزبان و آزمون staging نیاز دارند.
+
+## محدودیت lint در PHP Playground — افزونهٔ 0.1.15
+
+`bash scripts/qa.sh` و `git diff --check` موفق شدند؛ ۷ آزمون API و gateهای ایستا `PASS` شدند. تلاش برای `php -l` با WordPress Playground PHP `8.3` به خطای `fetch failed` هنگام دریافت runtime رسید. PHP CLI میزبان نیز نصب نیست. در نتیجه syntax PHP نسخهٔ `0.1.15` در این نوبت با parser مستقل تأیید نشده؛ smoke test مرورگر قبلی صرفاً HTML fixture و JS/CSS واقعی را پوشش داده بود.
+
+## تازه‌خوانی نسخه‌های نصب‌شده و ارتقای PHP — ۳ دسامبر ۲۰۲۶
+
+WPVibe `plugin list` دوازده افزونهٔ فعال را گزارش کرد و برای همهٔ آن‌ها `update=none` داد؛ `theme list` نیز پوستهٔ فعال `Gutentools Kids 0.1.9`، والد غیرفعال `Gutentools 1.2` و `Twenty Twenty-Five 1.5` را بدون update نشان داد. نسخه‌های کلیدی فعال: WooCommerce `11.3.1`، افزونهٔ نذورات `0.1.12`، تایپوگرافی `1.0.2`، LiteSpeed Cache `7.9.4`، FanAva `1.0.0` و WPVibe `1.24.3`. این خروجی نسخه/وضعیت گزارش‌شده توسط WPVibe است؛ نصب یا به‌روزرسانی‌ای انجام نشد.
+
+بررسی منابع رسمی جاری نشان داد WooCommerce `11.3.1` در تاریخ `2026-11-19` منتشر شده و release note آن را patch امنیتی می‌نامد. PHP `8.1` در `2025-12-31` به پایان پشتیبانی رسیده، WordPress PHP `8.3+` را توصیه می‌کند و WordPress 7.0+ سازگاری کامل با PHP `8.5` را اعلام کرده است. بنابراین دستور قدیمی این Goal برای ارزیابی PHP `8.4` باید به «هدف اول 8.5 روی staging، fallback 8.4 و سپس 8.3» به‌روز شود؛ پذیرش واقعی فقط پس از آزمون plugin/theme/checkout ممکن است. منبع: [WooCommerce 11.3.1](https://developer.woocommerce.com/2026/11/19/woocommerce-11-3-1/)، [جدول پشتیبانی PHP](https://www.php.net/supported-versions.php)، [الزامات WordPress](https://wordpress.org/about/requirements/) و [توضیح رسمی سازگاری PHP](https://make.wordpress.org/core/2026/05/22/php-support-clarification-2026/).
