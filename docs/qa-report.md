@@ -389,9 +389,9 @@ WordPress Playground محلی در `http://127.0.0.1:8899/` بازبینی شد.
 
 بنابراین cache warning تصویر در این نوبت از طریق UI دوباره اجرا نشد و وضعیت جاری آن **PARTIAL / NOT_REVERIFIED** است؛ نتیجهٔ خوب Lighthouse، هدر cache یا رفع مشکل حیاتی پنل را ثابت نمی‌کند. هیچ تنظیم، افزونه، cache، PHP یا دادهٔ Production تغییر داده نشد. PHP Upgrade و تنظیم server/cache به دسترسی میزبان و آزمون staging نیاز دارند.
 
-## محدودیت lint در PHP Playground — افزونهٔ 0.1.15
+## lint نحوی PHP — افزونهٔ 0.1.15، PHP Playground 8.3
 
-`bash scripts/qa.sh` و `git diff --check` موفق شدند؛ ۷ آزمون API و gateهای ایستا `PASS` شدند. تلاش برای `php -l` با WordPress Playground PHP `8.3` به خطای `fetch failed` هنگام دریافت runtime رسید. PHP CLI میزبان نیز نصب نیست. در نتیجه syntax PHP نسخهٔ `0.1.15` در این نوبت با parser مستقل تأیید نشده؛ smoke test مرورگر قبلی صرفاً HTML fixture و JS/CSS واقعی را پوشش داده بود.
+پس از مشخص‌کردن `--wordpress-install-mode=do-not-attempt-installing`، PHP Playground با PHP `8.3` بدون دریافت WordPress Core اجرا شد و `php -l` برای `masjed-alhadi-donations.php` پیام `No syntax errors detected` داد. تلاش قبلی با حالت نصب پیش‌فرض ناموفق بود چون runtime خواست وابستگی‌های سایت را دریافت کند؛ اجرای محدودشدهٔ lint بالا موفق است. این بررسی نحو فایل را ثابت می‌کند، نه بارگذاری افزونه داخل WordPress، تعامل WooCommerce یا render واقعی PHP. `bash scripts/qa.sh` و `git diff --check` نیز موفق‌اند؛ ۷ آزمون API و gateهای ایستا `PASS` شدند. PHP CLI بومی میزبان نصب نیست.
 
 ## تازه‌خوانی نسخه‌های نصب‌شده و ارتقای PHP — ۳ دسامبر ۲۰۲۶
 
