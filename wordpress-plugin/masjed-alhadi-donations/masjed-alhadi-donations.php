@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Masjed Alhadi Donations (Preview)
  * Description: Public read-only donation preview; pending WooCommerce orders are available only in explicitly enabled non-production environments.
- * Version: 0.1.15
+ * Version: 0.1.16
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Text Domain: masjed-alhadi-donations
@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 final class Masjed_Alhadi_Donations {
-	const VERSION = '0.1.15';
+	const VERSION = '0.1.16';
 	const SHORTCODE = 'masjed_alhadi_donations';
 	const AJAX_CREATE = 'masjed_alhadi_create_order';
 	const AJAX_SIMULATE = 'masjed_alhadi_simulate_result';
@@ -195,12 +195,21 @@ final class Masjed_Alhadi_Donations {
 				</div>
 				<p class="mad-location-status" role="status">فهرست شهرها از دادهٔ محلی بارگذاری می‌شود.</p>
 			</fieldset>
+			<fieldset class="mad-donor">
+				<legend>مشخصات اهداکننده <span>(همه موارد اختیاری)</span></legend>
+				<div class="mad-donor-grid">
+					<label>نام<input class="mad-donor-first-name" type="text" name="donor_first_name" maxlength="80" autocomplete="given-name" placeholder="نام شما"></label>
+					<label>نام خانوادگی<input class="mad-donor-last-name" type="text" name="donor_last_name" maxlength="80" autocomplete="family-name" placeholder="نام خانوادگی شما"></label>
+					<label class="mad-donor-phone-field">تلفن همراه<input class="mad-donor-phone" type="tel" name="donor_phone" inputmode="tel" maxlength="20" autocomplete="tel-national" dir="ltr" placeholder="۰۹۱۲۱۲۳۴۵۶۷" aria-describedby="mad-donor-phone-hint"></label>
+				</div>
+				<p class="mad-donor-hint" id="mad-donor-phone-hint">واردکردن این اطلاعات اختیاری است. شمارهٔ همراه، در صورت ثبت، برای پیگیری همین سفارش نگهداری می‌شود.</p>
+			</fieldset>
 			<p class="mad-error" role="alert" hidden></p>
 			<div class="mad-step-actions">
 				<button class="mad-back" type="button">بازگشت به انتخاب نیت</button>
 				<button class="mad-submit" type="button" disabled><?php echo $preview_only ? 'پرداخت پس از اتصال درگاه فعال می‌شود' : 'ثبت سفارش آزمایشی'; ?></button>
 			</div>
-			<p class="mad-privacy"><?php echo $preview_only ? 'این پیش‌نمایش اطلاعات شخصی یا کارت بانکی دریافت نمی‌کند و سفارشی ثبت نمی‌کند.' : 'هیچ اطلاعات کارت یا مشخصات شخصی دریافت نمی‌شود. نتیجه فقط شبیه‌سازی است و پرداخت بانکی انجام نمی‌دهد.'; ?></p>
+			<p class="mad-privacy"><?php echo $preview_only ? 'در پیش‌نمایش، اطلاعات اختیاری این فرم ارسال یا ذخیره نمی‌شود و سفارشی ثبت نمی‌شود.' : 'در آزمایش محلی، مشخصات اختیاری واردشده به سفارش آزمایشی پیوست می‌شود. اطلاعات کارت دریافت نمی‌شود و پرداخت بانکی انجام نمی‌شود.'; ?></p>
 			<section class="mad-result" aria-live="polite" hidden>
 				<h3>سفارش آزمایشی ثبت شد</h3>
 				<p class="mad-receipt"></p>
@@ -315,6 +324,48 @@ final class Masjed_Alhadi_Donations {
 		return new WP_Error( 'invalid_location', 'شهر انتخاب‌شده متعلق به این استان نیست.' );
 	}
 
+	private static function parse_donor_details() {
+		$fields = array(
+			'first_name' => 'donor_first_name',
+			'last_name' => 'donor_last_name',
+		);
+		$details = array();
+		foreach ( $fields as $key => $field ) {
+			$raw = isset( $_POST[ $field ] ) ? wp_unslash( $_POST[ $field ] ) : '';
+			if ( ! is_scalar( $raw ) ) {
+				return new WP_Error( 'invalid_donor_name', 'نام و نام خانوادگی را به‌صورت متن وارد کنید.' );
+			}
+			$value = trim( sanitize_text_field( (string) $raw ) );
+			preg_match_all( '/./us', $value, $characters );
+			if ( count( $characters[0] ) > 80 ) {
+				return new WP_Error( 'donor_name_too_long', 'نام و نام خانوادگی حداکثر ۸۰ نویسه باشد.' );
+			}
+			$details[ $key ] = $value;
+		}
+		$raw_phone = isset( $_POST['donor_phone'] ) ? wp_unslash( $_POST['donor_phone'] ) : '';
+		if ( ! is_scalar( $raw_phone ) ) {
+			return new WP_Error( 'invalid_donor_phone', 'شمارهٔ تلفن همراه معتبر نیست.' );
+		}
+		$phone = self::normalize_digits( trim( (string) $raw_phone ) );
+		$phone = preg_replace( '/[\s\-()]/u', '', $phone );
+		if ( '' !== $phone ) {
+			if ( 0 === strpos( $phone, '+98' ) ) {
+				$phone = '0' . substr( $phone, 3 );
+			} elseif ( 0 === strpos( $phone, '0098' ) ) {
+				$phone = '0' . substr( $phone, 4 );
+			} elseif ( 0 === strpos( $phone, '98' ) && 12 === strlen( $phone ) ) {
+				$phone = '0' . substr( $phone, 2 );
+			} elseif ( 10 === strlen( $phone ) && '9' === substr( $phone, 0, 1 ) ) {
+				$phone = '0' . $phone;
+			}
+			if ( ! preg_match( '/^09[0-9]{9}$/', $phone ) ) {
+				return new WP_Error( 'invalid_donor_phone', 'شمارهٔ همراه را به‌صورت ۰۹xxxxxxxxx وارد کنید.' );
+			}
+		}
+		$details['phone'] = $phone;
+		return $details;
+	}
+
 	private static function amount_in_store_unit( $toman ) {
 		$currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '';
 		if ( 'IRT' === $currency ) {
@@ -343,6 +394,10 @@ final class Masjed_Alhadi_Donations {
 		if ( is_wp_error( $location ) ) {
 			self::send_error( $location->get_error_message(), 422 );
 		}
+		$donor = self::parse_donor_details();
+		if ( is_wp_error( $donor ) ) {
+			self::send_error( $donor->get_error_message(), 422 );
+		}
 		$store_total = self::amount_in_store_unit( $parsed['total_toman'] );
 		if ( is_wp_error( $store_total ) ) {
 			self::send_error( $store_total->get_error_message(), 422 );
@@ -352,7 +407,7 @@ final class Masjed_Alhadi_Donations {
 		if ( ! preg_match( '/^[a-f0-9-]{36}$/i', $key ) ) {
 			self::send_error( 'شناسهٔ تلاش معتبر نیست.', 422 );
 		}
-		$fingerprint = hash( 'sha256', wp_json_encode( $parsed['items'] ) . '|' . wp_json_encode( $location ) . '|' . get_woocommerce_currency() );
+		$fingerprint = hash( 'sha256', wp_json_encode( $parsed['items'] ) . '|' . wp_json_encode( $location ) . '|' . wp_json_encode( $donor ) . '|' . get_woocommerce_currency() );
 		$option = 'mad_order_' . hash( 'sha256', $key );
 		$existing = get_option( $option );
 		if ( is_array( $existing ) && isset( $existing['expires'] ) && time() > (int) $existing['expires'] ) {
@@ -392,6 +447,15 @@ final class Masjed_Alhadi_Donations {
 			$order->update_meta_data( '_mad_donation_items', wp_json_encode( $parsed['items'], JSON_UNESCAPED_UNICODE ) );
 			$order->update_meta_data( '_mad_donation_total_toman', (string) $parsed['total_toman'] );
 			$order->update_meta_data( '_mad_donation_location', wp_json_encode( $location, JSON_UNESCAPED_UNICODE ) );
+			if ( '' !== $donor['first_name'] ) {
+				$order->set_billing_first_name( $donor['first_name'] );
+			}
+			if ( '' !== $donor['last_name'] ) {
+				$order->set_billing_last_name( $donor['last_name'] );
+			}
+			if ( '' !== $donor['phone'] ) {
+				$order->set_billing_phone( $donor['phone'] );
+			}
 			$order->set_currency( get_woocommerce_currency() );
 			$order->calculate_totals( false );
 			$order->save();

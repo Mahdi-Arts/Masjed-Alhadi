@@ -47,7 +47,19 @@ assert 'class="mad-back"' in php and 'class="mad-step-indicator"' in php, 'two-s
 assert "continueButton.addEventListener('click'" in js and 'backButton.addEventListener' in js, 'step navigation handlers are missing'
 assert 'stepTitle.focus()' in js and 'firstSelected || continueButton).focus()' in js, 'step transitions must move keyboard focus'
 assert 'data-step-indicator' in js and '.mad-root [hidden]' in css, 'step visibility and progress semantics are missing'
-assert "Version: 0.1.15" in php and "const VERSION = '0.1.15'" in php, 'plugin header/runtime versions differ'
+assert "Version: 0.1.16" in php and "const VERSION = '0.1.16'" in php, 'plugin header/runtime versions differ'
+assert 'class="mad-donor-first-name"' in php and 'class="mad-donor-last-name"' in php and 'class="mad-donor-phone"' in php, 'optional donor fields are missing'
+assert 'همه موارد اختیاری' in php and 'autocomplete="given-name"' in php and 'autocomplete="family-name"' in php and 'autocomplete="tel-national"' in php, 'donor form labels/autofill metadata are incomplete'
+donor_markup=php[php.index('class="mad-donor"'):php.index('class="mad-error"')]
+assert 'required' not in donor_markup, 'donor fields must remain optional'
+assert 'set_billing_first_name' in php and 'set_billing_last_name' in php and 'set_billing_phone' in php, 'donor details must use WooCommerce order billing fields'
+assert "'/^09[0-9]{9}$/'" in php and "'donor_phone'" in php, 'server-side Iranian mobile validation is missing'
+assert "String(item.id) === '106'" in js and "String(item.id) === '1060003001272'" in js, 'Khuzestan/Ahvaz defaults are missing'
+assert 'donor_first_name: donorFields.firstName.value.trim()' in js and 'donor_last_name: donorFields.lastName.value.trim()' in js and 'donor_phone: normalize(donorFields.phone.value).trim()' in js, 'donor details are not included in the order request'
+assert "sessionStorage.removeItem(attemptStorageKey)" in js and "const payloadFingerprint = JSON.stringify({ rows, province: provinceSelect.value, city: citySelect.value })" in js, 'donor edits must rotate idempotency without persisting personal data in the fingerprint'
+locations=__import__('json').loads(Path('wordpress-plugin/masjed-alhadi-donations/assets/iran-cities.json').read_text())
+khuzestan=next(province for province in locations['provinces'] if province['id']==106)
+assert khuzestan['name']=='خوزستان' and any(city['id']==1060003001272 and city['name']=='اهواز' for city in khuzestan['cities']), 'default province/city do not match the local catalog'
 PY_DONATION_UI
 
 for template in \

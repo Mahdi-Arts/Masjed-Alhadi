@@ -21,6 +21,11 @@
 	const provinceSelect = root.querySelector('.mad-province');
 	const citySelect = root.querySelector('.mad-city');
 	const locationStatus = root.querySelector('.mad-location-status');
+	const donorFields = {
+		firstName: root.querySelector('.mad-donor-first-name'),
+		lastName: root.querySelector('.mad-donor-last-name'),
+		phone: root.querySelector('.mad-donor-phone'),
+	};
 	const newAttemptButton = root.querySelector('.mad-new-attempt');
 	const attemptStorageKey = 'madDonationAttemptV1';
 	let order = null;
@@ -159,9 +164,20 @@
 		stableKey = '';
 		order = null;
 		boxes.forEach(box => { box.checked = false; });
-		provinceSelect.value = '';
-		citySelect.replaceChildren(new Option('ابتدا استان را انتخاب کنید', ''));
-		citySelect.disabled = true;
+		const defaultProvince = MasjedDonation.locationData?.provinces.find(item => String(item.id) === '106');
+		const defaultCity = defaultProvince?.cities.find(item => String(item.id) === '1060003001272');
+		if (defaultProvince && defaultCity) {
+			provinceSelect.value = String(defaultProvince.id);
+			citySelect.replaceChildren(new Option('انتخاب شهر', ''));
+			for (const city of defaultProvince.cities) citySelect.add(new Option(city.name, String(city.id)));
+			citySelect.disabled = false;
+			citySelect.value = String(defaultCity.id);
+		} else {
+			provinceSelect.value = '';
+			citySelect.replaceChildren(new Option('ابتدا استان را انتخاب کنید', ''));
+			citySelect.disabled = true;
+		}
+		Object.values(donorFields).forEach(field => { field.value = ''; });
 		renderSelected();
 		invalidateOrder();
 		showStep('intents');
@@ -193,6 +209,12 @@
 		invalidateOrder();
 	});
 	citySelect.addEventListener('change', () => { stableFingerprint = ''; stableKey = ''; invalidateOrder(); });
+	Object.values(donorFields).forEach(field => field.addEventListener('input', () => {
+		stableFingerprint = '';
+		stableKey = '';
+		try { sessionStorage.removeItem(attemptStorageKey); } catch (_) { /* Storage may be unavailable. */ }
+		invalidateOrder();
+	}));
 
 	fetch(MasjedDonation.locationsUrl, { credentials: 'same-origin' }).then(response => {
 		if (!response.ok) throw new Error('location_data_unavailable');
@@ -201,9 +223,20 @@
 		if (!Array.isArray(data.provinces) || data.provinces.length !== 31) throw new Error('invalid_location_catalog');
 		MasjedDonation.locationData = data;
 		for (const province of data.provinces) provinceSelect.add(new Option(province.name, String(province.id)));
-		locationStatus.textContent = 'فهرست محلی ۳۱ استان بارگذاری شد. انتخاب این بخش اختیاری است.';
+		const defaultProvince = data.provinces.find(item => String(item.id) === '106');
+		const defaultCity = defaultProvince?.cities.find(item => String(item.id) === '1060003001272');
+		if (!defaultProvince || !defaultCity) throw new Error('default_location_unavailable');
+		provinceSelect.value = String(defaultProvince.id);
+		citySelect.replaceChildren(new Option('انتخاب شهر', ''));
+		for (const city of defaultProvince.cities) citySelect.add(new Option(city.name, String(city.id)));
+		citySelect.disabled = false;
+		citySelect.value = String(defaultCity.id);
+		locationStatus.textContent = 'پیش‌فرض: خوزستان، اهواز. استان و شهر را در صورت نیاز تغییر دهید یا خالی بگذارید.';
 	}).catch(() => {
-		locationStatus.textContent = 'فهرست محلی بارگذاری نشد؛ برای ادامه می‌توانید هر دو فیلد را خالی بگذارید.';
+		provinceSelect.value = '';
+		citySelect.replaceChildren(new Option('ابتدا استان را انتخاب کنید', ''));
+		citySelect.disabled = true;
+		locationStatus.textContent = 'فهرست استان و شهر بارگذاری نشد؛ برای ادامه می‌توانید هر دو فیلد را خالی بگذارید.';
 	});
 
 	submit.addEventListener('click', async () => {
@@ -227,6 +260,9 @@
 				idempotency_key: await idempotencyKey(rows),
 				province_id: provinceSelect.value,
 				city_id: citySelect.value,
+				donor_first_name: donorFields.firstName.value.trim(),
+				donor_last_name: donorFields.lastName.value.trim(),
+				donor_phone: normalize(donorFields.phone.value).trim(),
 			});
 			const receiptItems = Array.isArray(order.items) ? order.items.map(item => String(item.title) + ': ' + format(Number(item.amount_toman)) + ' تومان').join('؛ ') : '';
 			receipt.textContent = 'کد پیگیری آزمایشی ' + String(order.order_number) + ' — ' + receiptItems + ' — جمع کل: ' + format(Number(order.total_toman)) + ' تومان — وضعیت WooCommerce: در انتظار پرداخت؛ هیچ درخواست بانکی ارسال نشده است.';
