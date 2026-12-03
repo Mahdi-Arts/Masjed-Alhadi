@@ -3,6 +3,7 @@ b6c6dccb5578b66fda3445817d03bcbd4c51fcec6e218fbcb0a1d903be4a2836  masjed-alhadi-
 80c0a982e4ea61458b61833605995bd53fcd7c773e07bd7b653b2bba11095bef  masjed-alhadi-donations-0.1.12.zip
 0fc933dd82ee1091b79d89f8ca1bc93ab25fd3a49c1949fa2650ceb20c0d2486  masjed-alhadi-donations-0.1.13.zip
 d6c7da2d01cc098a636f5dc15429ab3b680744310ac7fe711020538659cfc597  masjed-alhadi-donations-0.1.14.zip
+426af8b0b70156c3e543cad451b7344254383f279fcce0ad218bdb6cdd3be3c2  masjed-alhadi-donations-0.1.15.zip
 27c6fbd6c94631a2025b47cb03747cf858825d67fe20a4752e21d08487362c46  masjed-alhadi-donations-0.1.8.zip
 c5c6232c475d16be60d689c56528d44aec3fce8ba9298912a0602253a0082e2f  masjed-alhadi-donations-0.1.9.zip
 da9db1753eef1021bd3f3a32832fb1a6d5b13ccd67cfa49e039b9e05e3565019  masjed-alhadi-preview-theme-0.1.10.zip
